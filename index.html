@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Sayfa sekme başlığını buradan değiştirebilirsin -->
+  <title>EBR Game Studio</title>
+  <style>
+    /* Renkleri buradan kolayca değiştirebilirsin */
+    :root {
+      --bg: #0b0a14;
+      --card: #161426;
+      --border: #2a2645;
+      --text: #f3f1ff;
+      --muted: #b6b0d4;
+      --accent: #fbbf24;
+      --link: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    main {
+      width: 100%;
+      max-width: 560px;
+      padding: 40px 32px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: rgba(251, 191, 36, 0.14);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 16px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .contact {
+      margin-top: 24px;
+      margin-bottom: 0;
+      font-size: 0.95rem;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Üst rozet yazısı -->
+    <span class="badge">EBR Game Studio</span>
+
+    <!-- Ana başlık -->
+    <h1>Yeni Sitemiz Yakında Yayında</h1>
+
+    <!-- Açıklama metni -->
+    <p>Site aktif — tasarım aşamasına hazır.</p>
+
+    <!-- İletişim linki -->
+    <p class="contact">
+      İletişim: <a href="mailto:ebrgamestudio@gmail.com">ebrgamestudio@gmail.com</a>
+    </p>
+  </main>
+</body>
+</html>
