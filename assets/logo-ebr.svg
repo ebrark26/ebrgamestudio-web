@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 68" fill="none" role="img" aria-label="EBR Game Studio">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 56" fill="none" role="img" aria-label="EBR Game Studio">
   <!-- E -->
-  <path d="M6 4H46V13H16V21H40V30H16V39H46V48H6Z" fill="#ECE6DC" />
+  <path d="M4 4H34V11.5H11.5V18.2H30V25.7H11.5V32.5H34V40H4Z" fill="#ECE6DC" />
   <!-- B -->
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M54 4H81C90 4 95 9 95 16C95 21 92 24 87 25.5C93 27 96 31 96 37C96 43.5 90.5 48 82 48H54V4ZM64 12.5V21.5H79C83 21.5 85 19.5 85 17C85 14.5 83 12.5 79 12.5H64ZM64 29.5V39.5H80C84.5 39.5 86.5 37.5 86.5 34.5C86.5 31.5 84.5 29.5 80 29.5H64Z" fill="#ECE6DC" />
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M42 4H63C70 4 74 8 74 13.5C74 17.5 71.5 20 67.5 21.5C72 22.8 75 26 75 31C75 36.5 70.5 40 63.5 40H42V4ZM49.5 11V18.5H61.5C64.5 18.5 66 17 66 14.8C66 12.6 64.5 11 61.5 11H49.5ZM49.5 25.5V33H62.5C65.8 33 67.3 31.3 67.3 29.2C67.3 27.1 65.8 25.5 62.5 25.5H49.5Z" fill="#ECE6DC" />
   <!-- R -->
-  <rect class="logo-square" x="104" y="4" width="16" height="16" fill="#DF612D" />
-  <path d="M120 4H137C147 4 153 9.5 153 17C153 23.5 149 27.5 142 29.5L154 48H139L120 34V48H104V31H120V20H134C138.5 20 141 18.5 141 16C141 13.5 138.5 12 134 12H120V4Z" fill="#ECE6DC" />
+  <rect class="logo-square" x="82" y="4" width="12" height="12" fill="#DF612D" />
+  <path d="M94 4H111.5C119.5 4 124.5 8.5 124.5 14.8C124.5 20.2 121 23.8 115.5 25.2L126 40H113L94 27.5V40H82V25.5H94V16H109C112.5 16 114.8 14.8 114.8 13.2C114.8 11.6 112.5 10.5 109 10.5H94V4Z" fill="#ECE6DC" />
   <!-- GAME STUDIO -->
-  <text x="80" y="63" text-anchor="middle" fill="#ECE6DC" font-family="'Archivo', sans-serif" font-size="9.5" font-weight="600" letter-spacing="5.4">GAME STUDIO</text>
+  <text x="65" y="52" text-anchor="middle" fill="#C9C1B5" font-family="'Archivo', sans-serif" font-size="8.2" font-weight="600" letter-spacing="4.6">GAME STUDIO</text>
 </svg>
