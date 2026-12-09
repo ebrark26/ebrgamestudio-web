@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 90" fill="none" role="img" aria-label="EBR Game Studio">
+  <!-- E -->
+  <path d="M10 6H64V20H26V27H56V41H26V48H64V62H10Z" fill="#ECE6DC" />
+  <!-- B -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M72 6H108C121 6 127 12 127 21C127 27 123 31 118 33C125 35 130 40 130 47C130 56 122 62 109 62H72V6ZM88 18V29H104C110 29 112 27 112 24C112 21 110 18 104 18H88ZM88 39V51H106C113 51 115 49 115 45.5C115 42 113 39 106 39H88Z" fill="#ECE6DC" />
+  <!-- R (signature terracotta square + clean geometric body) -->
+  <rect x="138" y="6" width="22" height="22" fill="#DF612D" />
+  <path d="M160 6H181C195 6 202 13 202 22C202 30 197 35 189 37L204 62H179L160 44V62H138V40H160V28H176C181 28 184 26 184 23C184 20 181 18 176 18H160V6Z" fill="#ECE6DC" />
+  <!-- GAME STUDIO -->
+  <text x="107" y="81" text-anchor="middle" fill="#ECE6DC" font-family="'Archivo', 'Bahnschrift', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" letter-spacing="6.2">GAME STUDIO</text>
+</svg>
