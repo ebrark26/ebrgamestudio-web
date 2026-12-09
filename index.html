@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <!-- Üst Menü + Scroll İlerleme Çizgisi -->
@@ -44,12 +44,30 @@
         <a href="#contact" class="nav-item" data-i18n="nav_contact">İletişim</a>
       </nav>
 
-      <div class="lang-switch" aria-label="Dil Seçimi">
-        <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
-        <span class="lang-sep" aria-hidden="true">/</span>
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <div class="header-right-controls">
+        <div class="lang-switch" aria-label="Dil Seçimi">
+          <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menü">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
       </div>
     </div>
+
+    <!-- Mobil Açılır Menü -->
+    <div id="mobile-drawer" class="mobile-drawer edge-t" hidden>
+      <a href="#games" class="mobile-drawer-link" data-i18n="nav_games">Oyunlar</a>
+      <a href="#indev" class="mobile-drawer-link" data-i18n="nav_indev">Geliştiriliyor</a>
+      <a href="#studio" class="mobile-drawer-link" data-i18n="nav_studio">Stüdyo</a>
+      <a href="#contact" class="mobile-drawer-link" data-i18n="nav_contact">İletişim</a>
+      <a href="press.html" class="mobile-drawer-link" data-i18n="press_kit_link">Basın Kiti ↗</a>
+    </div>
+
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
@@ -96,7 +114,7 @@
           <!-- Oyun 1: Viral Fenomen: Idle Tycoon / Creator Clicker: Idle Empire -->
           <article class="stone-panel" data-spotlight>
             <div class="game-grid">
-              <div class="media-crop">
+              <div class="media-crop is-clickable" data-game="creator-clicker" role="button" tabindex="0" aria-label="Viral Fenomen: Idle Tycoon detaylarını aç">
                 <img src="assets/games/creator-clicker.jpg" alt="Viral Fenomen: Idle Tycoon" />
                 <span class="media-tag">Idle Tycoon</span>
               </div>
@@ -121,6 +139,7 @@
                     <span>App Store</span>
                     <span class="soon-badge" data-i18n="soon_tag">Yakında</span>
                   </span>
+                  <button type="button" class="detail-trigger" data-game="creator-clicker" data-i18n="details_btn">Detaylar</button>
                 </div>
               </div>
             </div>
@@ -150,9 +169,10 @@
                     <span>App Store</span>
                     <span class="soon-badge" data-i18n="soon_tag">Yakında</span>
                   </span>
+                  <button type="button" class="detail-trigger" data-game="shipshape" data-i18n="details_btn">Detaylar</button>
                 </div>
               </div>
-              <div class="game-art media-crop">
+              <div class="game-art media-crop is-clickable" data-game="shipshape" role="button" tabindex="0" aria-label="Derle Topla: Düzen Bulmacası detaylarını aç">
                 <img src="assets/games/inplace.jpg" alt="Derle Topla: Düzen Bulmacası" />
                 <span class="media-tag" data-i18n="g2_tag">Bulmaca</span>
               </div>
@@ -161,7 +181,7 @@
         </div>
       </section>
 
-      <!-- Geliştirilen Projeler -->
+      <!-- Geliştirilen Projeler + Stüdyo Günlüğü -->
       <section id="indev" class="section edge-b reveal">
         <div class="section-head">
           <h2 class="heading-accent" data-i18n="sec_indev">Geliştiriliyor</h2>
@@ -191,13 +211,32 @@
             </p>
           </article>
         </div>
+
+        <!-- Kısa Stüdyo Günlüğü (Devlog) -->
+        <div class="devlog-block">
+          <div class="devlog-head" data-i18n="devlog_title">Stüdyo Günlüğü</div>
+          <div class="devlog-list edge-t">
+            <div class="devlog-row edge-b">
+              <span class="devlog-date" data-i18n="log1_date">Ara 2026</span>
+              <span class="devlog-text" data-i18n="log1_text">ebrgamestudio.com yeni kimliğiyle yayında — basın kiti ve oyun sayfaları eklendi.</span>
+            </div>
+            <div class="devlog-row edge-b">
+              <span class="devlog-date" data-i18n="log2_date">Kas 2026</span>
+              <span class="devlog-text" data-i18n="log2_text">Gizli Simülasyon Oyunu #1 çekirdek sistem döngüsü ve denge testleri sürüyor.</span>
+            </div>
+            <div class="devlog-row edge-b">
+              <span class="devlog-date" data-i18n="log3_date">Eki 2026</span>
+              <span class="devlog-text" data-i18n="log3_text">Derle Topla: Düzen Bulmacası ve Viral Fenomen: Idle Tycoon Google Play'de yayında.</span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Stüdyo Hakkında (Büyük İzometrik E Sol Panel + Sağda İçerik & Bilgiler) -->
       <section id="studio" class="section reveal">
         <div class="studio-grid">
-          <div class="studio-monument" data-spotlight>
-            <svg class="iso-emblem" viewBox="0 0 120 142" fill="none" aria-label="EBR İzometrik E Amblemi">
+          <div id="studio-emblem" class="studio-monument" data-spotlight role="button" tabindex="0" aria-label="EBR İzometrik E Amblemi">
+            <svg class="iso-emblem" viewBox="0 0 120 142" fill="none" aria-hidden="true">
               <polygon points="60,10 96,30 78,40 60,30 42,40 24,30" fill="#F5F0E6" />
               <polygon points="24,30 42,40 42,64 24,54" fill="#DDD5C7" />
               <polygon points="42,40 60,30 60,48 42,58" fill="#B8B0A2" />
@@ -219,10 +258,12 @@
           </div>
 
           <div class="studio-content">
-            <h2 class="heading-accent studio-heading" data-i18n="sec_studio">Stüdyo</h2>
-            <p class="studio-body" data-i18n="studio_body">
-              EBR Game Studio, Türkiye merkezli bağımsız bir oyun stüdyosu. Derinliği olan sistemleri sade, akıcı ve oynaması gerçekten keyifli oyunlara dönüştürmeye odaklanıyoruz. Tüm projelerimizi kendi içimizde tasarlayıp geliştiriyoruz.
-            </p>
+            <div>
+              <h2 class="heading-accent studio-heading" data-i18n="sec_studio">Stüdyo</h2>
+              <p class="studio-body" data-i18n="studio_body">
+                EBR Game Studio, Türkiye merkezli bağımsız bir oyun stüdyosu. Derinliği olan sistemleri sade, akıcı ve oynaması gerçekten keyifli oyunlara dönüştürmeye odaklanıyoruz. Tüm projelerimizi kendi içimizde tasarlayıp geliştiriyoruz.
+              </p>
+            </div>
 
             <div class="facts-grid">
               <div class="fact-item edge-b">
@@ -266,7 +307,7 @@
     </div>
   </main>
 
-  <!-- Alt Kısım: Doğrudan Mail, Kopyala & Gizlilik -->
+  <!-- Alt Kısım: Doğrudan Mail, Kopyala, Gizlilik & Basın Kiti -->
   <footer id="contact" class="site-footer edge-t">
     <div class="container">
       <div class="footer-grid">
@@ -298,7 +339,7 @@
         </div>
 
         <div>
-          <div class="footer-heading" data-i18n="footer_privacy">Gizlilik Politikaları</div>
+          <div class="footer-heading" data-i18n="footer_privacy">Gizlilik &amp; Basın</div>
           <div class="footer-links">
             <a href="https://ebrark26.github.io/creator-clicker-privacy/" target="_blank" rel="noopener" class="quiet-accent-link">
               <span data-i18n="g1_title">Viral Fenomen: Idle Tycoon</span> ↗
@@ -306,6 +347,7 @@
             <a href="https://ebrark26.github.io/inplace-privacy/" target="_blank" rel="noopener" class="quiet-accent-link">
               <span data-i18n="g2_title">Derle Topla: Düzen Bulmacası</span> ↗
             </a>
+            <a href="press.html" class="quiet-accent-link" data-i18n="press_kit_link">Basın Kiti ↗</a>
           </div>
         </div>
       </div>
@@ -322,6 +364,46 @@
     </div>
   </footer>
 
-  <script src="main.js?v=4"></script>
+  <!-- Oyun Detay Modalı -->
+  <div id="game-modal" class="game-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="game-modal">
+      <button type="button" id="modal-close" class="modal-close-btn" aria-label="Kapat">×</button>
+
+      <div class="modal-media-stage">
+        <img id="modal-hero-img" src="" alt="" />
+        <div id="modal-thumbs" class="modal-thumbs" hidden></div>
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-meta" class="modal-meta"></div>
+        <h3 id="modal-title" class="modal-title"></h3>
+        <p id="modal-desc" class="modal-desc"></p>
+        <ul id="modal-features" class="modal-features"></ul>
+
+        <div class="modal-actions">
+          <a id="modal-play-link" href="#" target="_blank" rel="noopener" class="play-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4.5 2.7L19.8 11.5C20.4 11.8 20.4 12.6 19.8 12.9L4.5 21.7C3.9 22 3.2 21.6 3.2 20.9V3.5C3.2 2.8 3.9 2.4 4.5 2.7Z" />
+            </svg>
+            <span>Google Play</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="store-soon-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16.4 12.9c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.7-1.4 0-2.7.8-3.4 2-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.3 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.8-2.2-3.6zM14.3 6.7c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z" />
+            </svg>
+            <span>App Store</span>
+            <span class="soon-badge" data-i18n="soon_tag">Yakında</span>
+          </span>
+          <a id="modal-privacy-link" href="#" target="_blank" rel="noopener" class="quiet-accent-link modal-privacy-link" data-i18n="privacy_link">Gizlilik Politikası ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Easter Egg Toast -->
+  <div id="studio-toast" class="studio-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="main.js?v=5"></script>
 </body>
 </html>

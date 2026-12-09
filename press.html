@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basın Kiti — EBR Game Studio</title>
+  <meta name="description" content="EBR Game Studio resmi basın kiti — logolar, renk paleti ve yüksek çözünürlüklü oyun görselleri." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-ebr.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=5" />
+</head>
+<body>
+  <header class="site-header edge-b">
+    <div class="nav-inner">
+      <a href="/" class="brand-link" aria-label="EBR Game Studio">
+        <svg height="32" viewBox="0 0 132 56" fill="none">
+          <path d="M4 4H34V11.5H11.5V18.2H30V25.7H11.5V32.5H34V40H4Z" fill="#ECE6DC" />
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M42 4H63C70 4 74 8 74 13.5C74 17.5 71.5 20 67.5 21.5C72 22.8 75 26 75 31C75 36.5 70.5 40 63.5 40H42V4ZM49.5 11V18.5H61.5C64.5 18.5 66 17 66 14.8C66 12.6 64.5 11 61.5 11H49.5ZM49.5 25.5V33H62.5C65.8 33 67.3 31.3 67.3 29.2C67.3 27.1 65.8 25.5 62.5 25.5H49.5Z" fill="#ECE6DC" />
+          <rect class="logo-square" x="82" y="4" width="12" height="12" fill="#DF612D" />
+          <path d="M94 4H111.5C119.5 4 124.5 8.5 124.5 14.8C124.5 20.2 121 23.8 115.5 25.2L126 40H113L94 27.5V40H82V25.5H94V16H109C112.5 16 114.8 14.8 114.8 13.2C114.8 11.6 112.5 10.5 109 10.5H94V4Z" fill="#ECE6DC" />
+          <text x="65" y="52" text-anchor="middle" fill="#C9C1B5" font-family="'Archivo', sans-serif" font-size="8.2" font-weight="600" letter-spacing="4.6">GAME STUDIO</text>
+        </svg>
+      </a>
+
+      <div class="press-nav-right">
+        <a href="/" class="nav-item" data-i18n="press_back">← Ana Sayfa</a>
+        <div class="lang-switch" aria-label="Dil Seçimi">
+          <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Basın Kiti Giriş + Tek Tık Özet Kopyala -->
+    <section class="section edge-b">
+      <div class="press-hero">
+        <div>
+          <h1 class="heading-accent press-h1" data-i18n="press_title">Basın Kiti</h1>
+          <p class="press-lead" data-i18n="press_lead">
+            EBR Game Studio hakkında haber, video veya inceleme içeriklerinde kullanabileceğiniz resmi logolar, renk kodları ve görseller.
+          </p>
+        </div>
+        <button type="button" id="copy-bio-btn" class="play-btn">
+          <span data-i18n="press_copy_bio">Stüdyo Özetini Kopyala</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Logolar -->
+    <section class="section edge-b reveal">
+      <div class="section-head">
+        <h2 class="heading-accent" data-i18n="press_logos_title">Logolar ve Amblem</h2>
+        <span class="section-meta">SVG · Vektör</span>
+      </div>
+
+      <div class="press-grid-3">
+        <article class="stone-panel press-card" data-spotlight>
+          <div class="press-preview">
+            <img src="assets/logo-ebr.svg" alt="EBR Game Studio Logo" class="press-svg-img" />
+          </div>
+          <div class="press-card-foot">
+            <div>
+              <h3 class="press-item-title" data-i18n="press_logo_wordmark">Ana Logo (Wordmark)</h3>
+              <span class="press-item-sub">logo-ebr.svg</span>
+            </div>
+            <a href="assets/logo-ebr.svg" download class="block-btn xs" data-i18n="press_download">İndir</a>
+          </div>
+        </article>
+
+        <article class="stone-panel press-card" data-spotlight>
+          <div class="press-preview">
+            <img src="assets/mark-e.svg" alt="EBR Isometric E Mark" class="press-svg-img tall" />
+          </div>
+          <div class="press-card-foot">
+            <div>
+              <h3 class="press-item-title" data-i18n="press_logo_mark">İzometrik E Amblemi</h3>
+              <span class="press-item-sub">mark-e.svg</span>
+            </div>
+            <a href="assets/mark-e.svg" download class="block-btn xs" data-i18n="press_download">İndir</a>
+          </div>
+        </article>
+
+        <article class="stone-panel press-card" data-spotlight>
+          <div class="press-preview">
+            <img src="assets/favicon-ebr.svg" alt="EBR Favicon" class="press-svg-img square" />
+          </div>
+          <div class="press-card-foot">
+            <div>
+              <h3 class="press-item-title" data-i18n="press_logo_icon">Kare İkon / Favicon</h3>
+              <span class="press-item-sub">favicon-ebr.svg</span>
+            </div>
+            <a href="assets/favicon-ebr.svg" download class="block-btn xs" data-i18n="press_download">İndir</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Renk Paleti -->
+    <section class="section edge-b reveal">
+      <div class="section-head">
+        <h2 class="heading-accent" data-i18n="press_colors_title">Renk Paleti</h2>
+        <span class="section-meta" data-i18n="press_colors_hint">Kopyalamak için tıkla</span>
+      </div>
+
+      <div class="press-swatches">
+        <button type="button" class="stone-panel swatch-btn" data-hex="#131210">
+          <span class="swatch-chip" style="background:#131210"></span>
+          <span class="swatch-name" data-i18n="swatch_bg">Ana Zemin</span>
+          <span class="swatch-hex">#131210</span>
+        </button>
+        <button type="button" class="stone-panel swatch-btn" data-hex="#1B1916">
+          <span class="swatch-chip" style="background:#1B1916"></span>
+          <span class="swatch-name" data-i18n="swatch_surface">Kart Yüzeyi</span>
+          <span class="swatch-hex">#1B1916</span>
+        </button>
+        <button type="button" class="stone-panel swatch-btn" data-hex="#ECE6DC">
+          <span class="swatch-chip" style="background:#ECE6DC"></span>
+          <span class="swatch-name" data-i18n="swatch_ink">Kemik Beyazı</span>
+          <span class="swatch-hex">#ECE6DC</span>
+        </button>
+        <button type="button" class="stone-panel swatch-btn" data-hex="#DF612D">
+          <span class="swatch-chip" style="background:#DF612D"></span>
+          <span class="swatch-name" data-i18n="swatch_accent">Yanık Terracotta</span>
+          <span class="swatch-hex">#DF612D</span>
+        </button>
+        <button type="button" class="stone-panel swatch-btn" data-hex="#F2864B">
+          <span class="swatch-chip" style="background:#F2864B"></span>
+          <span class="swatch-name">Ember</span>
+          <span class="swatch-hex">#F2864B</span>
+        </button>
+        <button type="button" class="stone-panel swatch-btn" data-hex="#EBC074">
+          <span class="swatch-chip" style="background:#EBC074"></span>
+          <span class="swatch-name" data-i18n="swatch_gold">Altın Ahşap</span>
+          <span class="swatch-hex">#EBC074</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Oyun & Stüdyo Görselleri -->
+    <section class="section edge-b reveal">
+      <div class="section-head">
+        <h2 class="heading-accent" data-i18n="press_art_title">Görseller</h2>
+        <span class="section-meta">16:9 · JPG</span>
+      </div>
+
+      <div class="press-grid-3">
+        <article class="stone-panel press-card" data-spotlight>
+          <div class="media-crop">
+            <img src="assets/hero-studio.jpg" alt="EBR Game Studio Key Art" />
+          </div>
+          <div class="press-card-foot">
+            <div>
+              <h3 class="press-item-title" data-i18n="press_art_hero">Stüdyo Ana Görseli</h3>
+              <span class="press-item-sub">hero-studio.jpg</span>
+            </div>
+            <a href="assets/hero-studio.jpg" download class="block-btn xs" data-i18n="press_download">İndir</a>
+          </div>
+        </article>
+
+        <article class="stone-panel press-card" data-spotlight>
+          <div class="media-crop">
+            <img src="assets/games/creator-clicker.jpg" alt="Viral Fenomen Key Art" />
+          </div>
+          <div class="press-card-foot">
+            <div>
+              <h3 class="press-item-title" data-i18n="g1_title">Viral Fenomen: Idle Tycoon</h3>
+              <span class="press-item-sub">creator-clicker.jpg</span>
+            </div>
+            <a href="assets/games/creator-clicker.jpg" download class="block-btn xs" data-i18n="press_download">İndir</a>
+          </div>
+        </article>
+
+        <article class="stone-panel press-card" data-spotlight>
+          <div class="media-crop">
+            <img src="assets/games/inplace.jpg" alt="Derle Topla Key Art" />
+          </div>
+          <div class="press-card-foot">
+            <div>
+              <h3 class="press-item-title" data-i18n="g2_title">Derle Topla: Düzen Bulmacası</h3>
+              <span class="press-item-sub">inplace.jpg</span>
+            </div>
+            <a href="assets/games/inplace.jpg" download class="block-btn xs" data-i18n="press_download">İndir</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Basın İletişimi -->
+    <section class="section">
+      <h2 class="heading-accent studio-heading" data-i18n="press_contact_title">Basın İletişimi</h2>
+      <div class="footer-email-row">
+        <a href="mailto:ebrgamestudio@gmail.com" class="font-block quiet-accent-link footer-email">
+          ebrgamestudio@gmail.com
+        </a>
+        <div class="footer-email-actions">
+          <a href="mailto:ebrgamestudio@gmail.com" class="play-btn xs">
+            <span data-i18n="send_email_btn">E-posta Gönder</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button type="button" id="copy-btn" class="block-btn xs" data-i18n="copy_btn">Kopyala</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer edge-t">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 EBR Game Studio</div>
+        <div class="footer-socials">
+          <a href="/" class="quiet-accent-link" data-i18n="press_back">← Ana Sayfa</a>
+          <a href="https://play.google.com/store/apps/developer?id=EBR+Game+Studio" target="_blank" rel="noopener" class="quiet-accent-link">Google Play ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js?v=5"></script>
+</body>
+</html>

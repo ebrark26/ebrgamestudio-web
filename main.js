@@ -1,6 +1,75 @@
 /* ==========================================================================
-   EBR Game Studio — Dil Geçişi, E-posta Kopyalama & Dokunsal Etkileşimler
+   EBR Game Studio — Dil, Modal, Video Hover, Scrollspy, Basın Kiti & Etkileşimler
    ========================================================================== */
+
+// Gerçek oyun ekran görüntülerini veya kısa MP4/WebM önizleme kliplerini buradan ekleyebilirsin.
+const GAME_DATA = {
+  "creator-clicker": {
+    colorClass: "game-title-ember",
+    cover: "assets/games/creator-clicker.jpg",
+    gallery: [
+      "assets/games/creator-clicker.jpg"
+      // Örnek ekstra ekran görüntüsü: "assets/games/creator-clicker-2.jpg"
+    ],
+    previewVideo: "", // Örnek: "assets/games/creator-clicker-clip.mp4"
+    playUrl: "https://play.google.com/store/apps/details?id=com.ebrgamestudio.creatorclicker",
+    privacyUrl: "https://ebrark26.github.io/creator-clicker-privacy/",
+    tr: {
+      title: "Viral Fenomen: Idle Tycoon",
+      meta: "Idle Tycoon · Android · Ücretsiz",
+      desc:
+        "Sıfırdan bir içerik üretici kanalı kurup ekipmanını adım adım yükselttiğin, izlenmeleri katlayarak kendi medya stüdyonu büyüttüğün tempolu idle tycoon oyunu.",
+      features: [
+        "Mikrofondan kameraya onlarca stüdyo ekipmanı yükseltmesi",
+        "Çevrimdışı gelir akışı ve hızlı kanal büyüme döngüsü",
+        "Türkçe ve İngilizce tam arayüz desteği"
+      ]
+    },
+    en: {
+      title: "Creator Clicker: Idle Empire",
+      meta: "Idle Tycoon · Android · Free",
+      desc:
+        "Start a content channel from scratch, upgrade your studio gear step by step, and scale viewership into a full creative empire.",
+      features: [
+        "Dozens of studio gear upgrades from mics to full camera rigs",
+        "Offline progression and brisk channel growth loops",
+        "Full English and Turkish localization"
+      ]
+    }
+  },
+  shipshape: {
+    colorClass: "game-title-gold",
+    cover: "assets/games/inplace.jpg",
+    gallery: [
+      "assets/games/inplace.jpg"
+    ],
+    previewVideo: "",
+    playUrl: "https://play.google.com/store/apps/details?id=com.ebrark.inplace",
+    privacyUrl: "https://ebrark26.github.io/inplace-privacy/",
+    tr: {
+      title: "Derle Topla: Düzen Bulmacası",
+      meta: "Bulmaca · Android · Ücretsiz",
+      desc:
+        "Dağınık eşyaları doğru yerlerine yerleştirerek düzen kurduğun, sakin temposu ve dokunsal yerleşme hissiyle öne çıkan rahatlatıcı bulmaca oyunu.",
+      features: [
+        "Tek elle kolayca oynanan dokunsal sürükle-bırak mekaniği",
+        "Her bölümde farklı oda ve raf düzenleme bulmacaları",
+        "Acele ettirmeyen, sakin ve odaklanmayı kolaylaştıran tempo"
+      ]
+    },
+    en: {
+      title: "Shipshape: Tidy Up Puzzle",
+      meta: "Puzzle · Android · Free",
+      desc:
+        "A calm, tactile organizing puzzle where every object clicks neatly into where it belongs — designed as a quiet mental reset.",
+      features: [
+        "Smooth one-handed drag-and-snap puzzle controls",
+        "Distinct shelves, desks, and room layouts across levels",
+        "Relaxed pacing with zero timer pressure"
+      ]
+    }
+  }
+};
 
 const translations = {
   tr: {
@@ -23,6 +92,8 @@ const translations = {
     g2_tag: "Bulmaca",
     game_platform: "Android · Ücretsiz",
     soon_tag: "Yakında",
+    details_btn: "Detaylar",
+    privacy_link: "Gizlilik Politikası ↗",
     sec_indev: "Geliştiriliyor",
     indev_sub: "Yeni projeler",
     sim1_stage: "Aktif Geliştirme",
@@ -33,6 +104,13 @@ const translations = {
     sim2_title: "Gizli Simülasyon Oyunu #2",
     sim2_desc:
       "Farklı bir dünya ve mekanik düzeni kuran ikinci simülasyon oyunumuz çekirdek tasarım ve prototip sürecinde.",
+    devlog_title: "Stüdyo Günlüğü",
+    log1_date: "Ara 2026",
+    log1_text: "ebrgamestudio.com yeni kimliğiyle yayında — basın kiti ve oyun sayfaları eklendi.",
+    log2_date: "Kas 2026",
+    log2_text: "Gizli Simülasyon Oyunu #1 çekirdek sistem döngüsü ve denge testleri sürüyor.",
+    log3_date: "Eki 2026",
+    log3_text: "Derle Topla: Düzen Bulmacası ve Viral Fenomen: Idle Tycoon Google Play'de yayında.",
     sec_studio: "Stüdyo",
     studio_body:
       "EBR Game Studio, Türkiye merkezli bağımsız bir oyun stüdyosu. Derinliği olan sistemleri sade, akıcı ve oynaması gerçekten keyifli oyunlara dönüştürmeye odaklanıyoruz. Tüm projelerimizi kendi içimizde tasarlayıp geliştiriyoruz.",
@@ -44,10 +122,34 @@ const translations = {
     fact4_k: "İletişim",
     plat_steam: "Steam · Yakında",
     plat_appstore: "App Store · Yakında",
-    footer_privacy: "Gizlilik Politikaları",
+    footer_privacy: "Gizlilik & Basın",
+    press_kit_link: "Basın Kiti ↗",
     send_email_btn: "E-posta Gönder",
     copy_btn: "Kopyala",
-    copied_btn: "Kopyalandı"
+    copied_btn: "Kopyalandı",
+    press_back: "← Ana Sayfa",
+    press_title: "Basın Kiti",
+    press_lead:
+      "EBR Game Studio hakkında haber, video veya inceleme içeriklerinde kullanabileceğiniz resmi logolar, renk kodları ve görseller.",
+    press_copy_bio: "Stüdyo Özetini Kopyala",
+    press_bio_text:
+      "EBR Game Studio, Türkiye merkezli bağımsız bir oyun stüdyosudur. Android'de yayında olan Viral Fenomen: Idle Tycoon ve Derle Topla: Düzen Bulmacası'nın ardından yeni simülasyon projeleriyle Steam ve App Store'a hazırlanmaktadır. İletişim: ebrgamestudio@gmail.com — https://ebrgamestudio.com",
+    press_logos_title: "Logolar ve Amblem",
+    press_logo_wordmark: "Ana Logo (Wordmark)",
+    press_logo_mark: "İzometrik E Amblemi",
+    press_logo_icon: "Kare İkon / Favicon",
+    press_download: "İndir",
+    press_colors_title: "Renk Paleti",
+    press_colors_hint: "Kopyalamak için tıkla",
+    swatch_bg: "Ana Zemin",
+    swatch_surface: "Kart Yüzeyi",
+    swatch_ink: "Kemik Beyazı",
+    swatch_accent: "Yanık Terracotta",
+    swatch_gold: "Altın Ahşap",
+    press_art_title: "Görseller",
+    press_art_hero: "Stüdyo Ana Görseli",
+    press_contact_title: "Basın İletişimi",
+    toast_secret: "EBR — Çekirdek tasarım modülü açıldı."
   },
   en: {
     nav_games: "Games",
@@ -69,6 +171,8 @@ const translations = {
     g2_tag: "Puzzle",
     game_platform: "Android · Free",
     soon_tag: "Soon",
+    details_btn: "Details",
+    privacy_link: "Privacy Policy ↗",
     sec_indev: "In Development",
     indev_sub: "Upcoming titles",
     sim1_stage: "In Production",
@@ -79,6 +183,13 @@ const translations = {
     sim2_title: "Secret Simulation Game #2",
     sim2_desc:
       "Our second simulation project, set in a distinct world, currently in core design and systems prototyping.",
+    devlog_title: "Studio Log",
+    log1_date: "Dec 2026",
+    log1_text: "ebrgamestudio.com launched with a fresh identity, press kit, and game details.",
+    log2_date: "Nov 2026",
+    log2_text: "Secret Simulation Game #1 core systems loop and balance testing underway.",
+    log3_date: "Oct 2026",
+    log3_text: "Shipshape: Tidy Up Puzzle and Creator Clicker: Idle Empire live on Google Play.",
     sec_studio: "Studio",
     studio_body:
       "EBR Game Studio is an independent game studio based in Turkey. We focus on turning deep systems into clean, responsive games that genuinely feel good to play. Everything is designed and built in-house.",
@@ -90,20 +201,69 @@ const translations = {
     fact4_k: "Contact",
     plat_steam: "Steam · Soon",
     plat_appstore: "App Store · Soon",
-    footer_privacy: "Privacy Policies",
+    footer_privacy: "Privacy & Press",
+    press_kit_link: "Press Kit ↗",
     send_email_btn: "Send Email",
     copy_btn: "Copy",
-    copied_btn: "Copied"
+    copied_btn: "Copied",
+    press_back: "← Home",
+    press_title: "Press Kit",
+    press_lead:
+      "Official logos, color tokens, and high-resolution artwork for coverage, reviews, and creator features about EBR Game Studio.",
+    press_copy_bio: "Copy Studio Bio",
+    press_bio_text:
+      "EBR Game Studio is an independent game studio based in Turkey. Following mobile releases Creator Clicker: Idle Empire and Shipshape: Tidy Up Puzzle on Android, the studio is preparing upcoming simulation titles for Steam and the App Store. Contact: ebrgamestudio@gmail.com — https://ebrgamestudio.com",
+    press_logos_title: "Logos & Emblem",
+    press_logo_wordmark: "Primary Logo (Wordmark)",
+    press_logo_mark: "Isometric E Emblem",
+    press_logo_icon: "Square Icon / Favicon",
+    press_download: "Download",
+    press_colors_title: "Color Palette",
+    press_colors_hint: "Click to copy",
+    swatch_bg: "Primary Ground",
+    swatch_surface: "Card Surface",
+    swatch_ink: "Bone Ink",
+    swatch_accent: "Burnt Terracotta",
+    swatch_gold: "Warm Gold",
+    press_art_title: "Artwork",
+    press_art_hero: "Studio Key Art",
+    press_contact_title: "Press Contact",
+    toast_secret: "EBR — Core design module unlocked."
   }
 };
 
 let currentLang = "tr";
+let activeModalGameId = null;
 
 function prefersReducedMotion() {
   return (
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).catch(() => copyTextFallback(text));
+  }
+  copyTextFallback(text);
+  return Promise.resolve();
+}
+
+function copyTextFallback(text) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  try {
+    document.execCommand("copy");
+  } catch {
+    // Sessizce geç
+  }
+  document.body.removeChild(area);
 }
 
 function applyLanguage(lang) {
@@ -126,10 +286,14 @@ function applyLanguage(lang) {
     btn.setAttribute("aria-pressed", String(isActive));
   });
 
+  if (activeModalGameId) {
+    renderModalContent(activeModalGameId);
+  }
+
   try {
     localStorage.setItem("ebr_lang", safeLang);
   } catch {
-    // Depolama erişimi kapalıysa sessizce devam et
+    // Sessizce geç
   }
 }
 
@@ -151,35 +315,13 @@ function initLanguage() {
   });
 }
 
-function copyTextFallback(text) {
-  const area = document.createElement("textarea");
-  area.value = text;
-  area.setAttribute("readonly", "");
-  area.style.position = "fixed";
-  area.style.opacity = "0";
-  document.body.appendChild(area);
-  area.select();
-  try {
-    document.execCommand("copy");
-  } catch {
-    // Kopyalama desteklenmiyorsa sessizce geç
-  }
-  document.body.removeChild(area);
-}
-
 function initCopyEmail() {
   const copyBtn = document.getElementById("copy-btn");
   if (!copyBtn) return;
 
   let resetTimer;
   copyBtn.addEventListener("click", () => {
-    const email = "ebrgamestudio@gmail.com";
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(email).catch(() => copyTextFallback(email));
-    } else {
-      copyTextFallback(email);
-    }
-
+    copyText("ebrgamestudio@gmail.com");
     copyBtn.textContent = translations[currentLang].copied_btn;
     clearTimeout(resetTimer);
     resetTimer = setTimeout(() => {
@@ -271,8 +413,263 @@ function initCardSpotlights() {
 function initLogoSnap() {
   if (prefersReducedMotion()) return;
   const brand = document.querySelector(".brand-link");
-  if (!brand) return;
-  brand.classList.add("logo-snap");
+  if (brand) brand.classList.add("logo-snap");
+}
+
+function initMobileMenu() {
+  const btn = document.getElementById("mobile-menu-btn");
+  const drawer = document.getElementById("mobile-drawer");
+  if (!btn || !drawer) return;
+
+  const closeDrawer = () => {
+    drawer.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+  };
+
+  btn.addEventListener("click", () => {
+    const opening = drawer.hidden;
+    drawer.hidden = !opening;
+    btn.setAttribute("aria-expanded", String(opening));
+  });
+
+  drawer.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeDrawer);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !drawer.hidden) {
+      closeDrawer();
+    }
+  });
+}
+
+function initScrollspy() {
+  const navItems = Array.from(document.querySelectorAll('.nav-links .nav-item[href^="#"]'));
+  if (!navItems.length || !("IntersectionObserver" in window)) return;
+
+  const map = new Map();
+  navItems.forEach((link) => {
+    const target = document.querySelector(link.getAttribute("href"));
+    if (target) map.set(target, link);
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navItems.forEach((n) => n.classList.remove("active"));
+        const activeLink = map.get(entry.target);
+        if (activeLink) activeLink.classList.add("active");
+      });
+    },
+    { rootMargin: "-35% 0px -50% 0px", threshold: 0.01 }
+  );
+
+  map.forEach((_, section) => observer.observe(section));
+}
+
+function renderModalContent(gameId) {
+  const game = GAME_DATA[gameId];
+  if (!game) return;
+  const copy = game[currentLang] || game.tr;
+
+  const heroImg = document.getElementById("modal-hero-img");
+  const thumbsWrap = document.getElementById("modal-thumbs");
+  const metaEl = document.getElementById("modal-meta");
+  const titleEl = document.getElementById("modal-title");
+  const descEl = document.getElementById("modal-desc");
+  const featuresEl = document.getElementById("modal-features");
+  const playLink = document.getElementById("modal-play-link");
+  const privacyLink = document.getElementById("modal-privacy-link");
+
+  heroImg.src = game.cover;
+  heroImg.alt = copy.title;
+
+  thumbsWrap.innerHTML = "";
+  if (game.gallery && game.gallery.length > 1) {
+    thumbsWrap.hidden = false;
+    game.gallery.forEach((src, index) => {
+      const tBtn = document.createElement("button");
+      tBtn.type = "button";
+      tBtn.className = `modal-thumb-btn${index === 0 ? " active" : ""}`;
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `${copy.title} ${index + 1}`;
+      tBtn.appendChild(img);
+      tBtn.addEventListener("click", () => {
+        heroImg.src = src;
+        thumbsWrap.querySelectorAll(".modal-thumb-btn").forEach((b) => b.classList.remove("active"));
+        tBtn.classList.add("active");
+      });
+      thumbsWrap.appendChild(tBtn);
+    });
+  } else {
+    thumbsWrap.hidden = true;
+  }
+
+  metaEl.textContent = copy.meta;
+  titleEl.textContent = copy.title;
+  titleEl.className = `modal-title ${game.colorClass}`;
+  descEl.textContent = copy.desc;
+
+  featuresEl.innerHTML = "";
+  copy.features.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    featuresEl.appendChild(li);
+  });
+
+  playLink.href = game.playUrl;
+  privacyLink.href = game.privacyUrl;
+}
+
+function initGameModal() {
+  const modal = document.getElementById("game-modal");
+  const closeBtn = document.getElementById("modal-close");
+  if (!modal || !closeBtn) return;
+
+  const openModal = (gameId) => {
+    if (!GAME_DATA[gameId]) return;
+    activeModalGameId = gameId;
+    renderModalContent(gameId);
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    closeBtn.focus();
+  };
+
+  const closeModal = () => {
+    modal.hidden = true;
+    activeModalGameId = null;
+    document.body.classList.remove("modal-open");
+  };
+
+  document.querySelectorAll("[data-game]").forEach((trigger) => {
+    trigger.addEventListener("click", () => openModal(trigger.dataset.game));
+    if (trigger.getAttribute("role") === "button") {
+      trigger.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openModal(trigger.dataset.game);
+        }
+      });
+    }
+  });
+
+  closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.hidden) closeModal();
+  });
+}
+
+function initHoverVideos() {
+  if (prefersReducedMotion()) return;
+  if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) return;
+
+  document.querySelectorAll(".media-crop[data-game]").forEach((box) => {
+    const data = GAME_DATA[box.dataset.game];
+    if (!data || !data.previewVideo) return;
+
+    let video = null;
+    box.addEventListener("mouseenter", () => {
+      if (!video) {
+        video = document.createElement("video");
+        video.className = "hover-video";
+        video.src = data.previewVideo;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        box.appendChild(video);
+      }
+      video.play().then(() => box.classList.add("video-playing")).catch(() => {});
+    });
+
+    box.addEventListener("mouseleave", () => {
+      box.classList.remove("video-playing");
+      if (video) video.pause();
+    });
+  });
+}
+
+function initPressKit() {
+  const bioBtn = document.getElementById("copy-bio-btn");
+  if (bioBtn) {
+    let bioTimer;
+    bioBtn.addEventListener("click", () => {
+      copyText(translations[currentLang].press_bio_text);
+      const label = bioBtn.querySelector("span");
+      if (label) label.textContent = translations[currentLang].copied_btn;
+      clearTimeout(bioTimer);
+      bioTimer = setTimeout(() => {
+        if (label) label.textContent = translations[currentLang].press_copy_bio;
+      }, 1600);
+    });
+  }
+
+  document.querySelectorAll(".swatch-btn").forEach((btn) => {
+    let timer;
+    btn.addEventListener("click", () => {
+      const hex = btn.dataset.hex;
+      const hexLabel = btn.querySelector(".swatch-hex");
+      if (!hex || !hexLabel) return;
+      copyText(hex);
+      hexLabel.textContent = translations[currentLang].copied_btn;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        hexLabel.textContent = hex;
+      }, 1400);
+    });
+  });
+}
+
+function initEasterEgg() {
+  const emblem = document.getElementById("studio-emblem");
+  const toast = document.getElementById("studio-toast");
+  if (!emblem || !toast) return;
+
+  let clicks = 0;
+  let clickTimer;
+  let toastTimer;
+  let typed = "";
+
+  const trigger = () => {
+    const cube = emblem.querySelector(".iso-cube");
+    if (cube && !prefersReducedMotion()) {
+      cube.classList.remove("cube-spin");
+      void cube.offsetWidth;
+      cube.classList.add("cube-spin");
+    }
+    toast.textContent = translations[currentLang].toast_secret;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 3500);
+  };
+
+  emblem.addEventListener("click", () => {
+    clicks += 1;
+    clearTimeout(clickTimer);
+    clickTimer = setTimeout(() => {
+      clicks = 0;
+    }, 1200);
+    if (clicks >= 3) {
+      clicks = 0;
+      trigger();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.target && /input|textarea/i.test(event.target.tagName)) return;
+    if (event.key.length !== 1) return;
+    typed = (typed + event.key.toLowerCase()).slice(-3);
+    if (typed === "ebr") {
+      typed = "";
+      trigger();
+    }
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -282,4 +679,10 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollProgress();
   initCardSpotlights();
   initLogoSnap();
+  initMobileMenu();
+  initScrollspy();
+  initGameModal();
+  initHoverVideos();
+  initPressKit();
+  initEasterEgg();
 });

@@ -44,6 +44,10 @@ body {
   overflow-x: hidden;
 }
 
+body.modal-open {
+  overflow: hidden;
+}
+
 h1,
 h2,
 h3,
@@ -72,7 +76,7 @@ a {
   border-bottom: 1px solid var(--edge);
 }
 
-/* ---------- Header & Scroll İlerleme Çizgisi ---------- */
+/* ---------- Header, Scrollspy & Mobil Çekmece Menü ---------- */
 .site-header {
   position: sticky;
   top: 0;
@@ -138,13 +142,68 @@ a {
 }
 
 .nav-item {
+  position: relative;
   color: var(--muted);
   text-decoration: none;
+  padding: 4px 0;
   transition: color 180ms ease;
 }
 
-.nav-item:hover {
+.nav-item:hover,
+.nav-item.active {
   color: var(--ink);
+}
+
+.nav-item.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background-color: var(--accent);
+}
+
+.header-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 20px 18px;
+  background-color: var(--bg);
+}
+
+.mobile-drawer[hidden] {
+  display: none;
+}
+
+.mobile-drawer-link {
+  padding: 11px 0;
+  font-size: 15px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--edge);
+}
+
+.mobile-drawer-link:last-child {
+  border-bottom: none;
 }
 
 .lang-switch {
@@ -275,7 +334,6 @@ a {
   font-size: 12px;
 }
 
-/* Dolgun yanık turuncu Google Play & E-posta Gönder butonu */
 .play-btn {
   display: inline-flex;
   align-items: center;
@@ -313,7 +371,6 @@ a {
   transform: translate(2px, -2px);
 }
 
-/* App Store Yakında Buton Kartı */
 .store-soon-btn {
   display: inline-flex;
   align-items: center;
@@ -333,6 +390,24 @@ a {
   color: var(--gold);
   padding-left: 6px;
   border-left: 1px solid rgba(236, 230, 220, 0.14);
+}
+
+.detail-trigger {
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(236, 230, 220, 0.25);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 0;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.detail-trigger:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .quiet-accent-link {
@@ -449,6 +524,10 @@ a {
   background-color: var(--bg);
 }
 
+.media-crop.is-clickable {
+  cursor: pointer;
+}
+
 .media-crop img {
   display: block;
   width: 100%;
@@ -462,6 +541,21 @@ a {
   transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.03);
 }
 
+.media-crop .hover-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+
+.media-crop.video-playing .hover-video {
+  opacity: 1;
+}
+
 .media-tag {
   position: absolute;
   bottom: 12px;
@@ -472,6 +566,7 @@ a {
   border-radius: 4px;
   font-size: 12px;
   font-weight: 500;
+  z-index: 2;
 }
 
 .game-info h3 {
@@ -507,7 +602,7 @@ a {
   margin-top: 18px;
 }
 
-/* ---------- In Development ---------- */
+/* ---------- In Development & Stüdyo Günlüğü ---------- */
 .indev-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -550,6 +645,36 @@ a {
   font-size: 15px;
 }
 
+.devlog-block {
+  margin-top: 44px;
+}
+
+.devlog-head {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.devlog-row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 20px;
+  padding: 14px 0;
+  align-items: baseline;
+  font-size: 14px;
+}
+
+.devlog-date {
+  color: var(--ember);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.devlog-text {
+  color: var(--muted);
+}
+
 /* ---------- Studio (Büyük İzometrik E Sol Panel + Sağ İçerik) ---------- */
 .studio-grid {
   display: grid;
@@ -569,6 +694,7 @@ a {
   border-radius: 8px;
   padding: 36px;
   min-height: 320px;
+  cursor: pointer;
   transition: background-color 200ms ease, border-color 200ms ease;
 }
 
@@ -613,9 +739,19 @@ a {
   transform: translateY(-6px);
 }
 
+.iso-emblem .iso-cube.cube-spin {
+  animation: cubeCelebration 650ms cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+}
+
 @keyframes cubeFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
+}
+
+@keyframes cubeCelebration {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-16px) scale(1.1); }
+  100% { transform: translateY(0) scale(1); }
 }
 
 .studio-content {
@@ -762,6 +898,333 @@ a {
   color: var(--ash);
 }
 
+/* ---------- Oyun Detay Modalı ---------- */
+.game-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(10, 9, 8, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.game-modal-backdrop[hidden] {
+  display: none;
+}
+
+.game-modal {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--surface);
+  border: 1px solid var(--edge-hover);
+  border-radius: 10px;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65);
+  animation: modalIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 5px;
+  background: rgba(19, 18, 16, 0.88);
+  border: 1px solid var(--edge-hover);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.modal-media-stage {
+  background-color: var(--bg);
+}
+
+.modal-media-stage > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.modal-thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--edge);
+  overflow-x: auto;
+}
+
+.modal-thumbs[hidden] {
+  display: none;
+}
+
+.modal-thumb-btn {
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  padding: 0;
+  width: 72px;
+  height: 42px;
+  overflow: hidden;
+  cursor: pointer;
+  background: none;
+  opacity: 0.65;
+  transition: opacity 160ms ease, border-color 160ms ease;
+}
+
+.modal-thumb-btn.active,
+.modal-thumb-btn:hover {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.modal-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-body {
+  padding: 26px 28px 30px;
+}
+
+.modal-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.modal-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 12px;
+}
+
+.modal-desc {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.modal-features {
+  margin: 0 0 24px;
+  padding-left: 18px;
+  color: var(--ink);
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-privacy-link {
+  font-size: 12px;
+  margin-left: auto;
+}
+
+/* ---------- Basın Kiti Sayfası (press.html) ---------- */
+.press-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.press-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.press-h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--heading-accent);
+  margin-bottom: 12px;
+}
+
+.press-lead {
+  margin: 0;
+  max-width: 560px;
+  color: var(--muted);
+}
+
+.press-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.press-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.press-preview {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg);
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.press-svg-img {
+  max-width: 156px;
+  max-height: 76px;
+  width: auto;
+  height: auto;
+  display: block;
+}
+
+.press-svg-img.tall {
+  max-height: 108px;
+}
+
+.press-svg-img.square {
+  width: 68px;
+  height: 68px;
+}
+
+.press-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.press-item-title {
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.press-item-sub {
+  font-size: 12px;
+  color: var(--ash);
+}
+
+.press-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.swatch-btn {
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.swatch-chip {
+  width: 100%;
+  height: 54px;
+  border-radius: 4px;
+  border: 1px solid rgba(236, 230, 220, 0.14);
+}
+
+.swatch-name {
+  font-size: 12px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.swatch-hex {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Özel 404 Sayfası (404.html) ---------- */
+.error-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.error-page {
+  text-align: center;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.error-emblem {
+  width: 112px;
+  margin-bottom: 6px;
+}
+
+.error-code {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--heading-accent);
+  letter-spacing: -0.04em;
+}
+
+.error-page h1 {
+  font-size: 1.5rem;
+}
+
+.error-page p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---------- Easter Egg Toast ---------- */
+.studio-toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 70;
+  background-color: var(--surface);
+  border: 1px solid var(--accent);
+  color: var(--ink);
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.studio-toast[hidden] {
+  display: none;
+}
+
 /* ---------- Mimari Scroll Reveal ---------- */
 .reveal {
   opacity: 0;
@@ -789,7 +1252,9 @@ a {
   }
 
   .brand-link.logo-snap .logo-square,
-  .iso-emblem .iso-cube {
+  .iso-emblem .iso-cube,
+  .iso-emblem .iso-cube.cube-spin,
+  .game-modal {
     animation: none;
   }
 
@@ -808,6 +1273,10 @@ a {
 
   .nav-links {
     display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
   }
 
   .hero-media img {
@@ -833,9 +1302,19 @@ a {
   .indev-grid,
   .studio-grid,
   .facts-grid,
-  .footer-grid {
+  .footer-grid,
+  .press-grid-3 {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .press-swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .devlog-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 
   .studio-monument {
@@ -853,6 +1332,15 @@ a {
 
   .game-grid.reverse .game-art {
     order: 1;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  .modal-privacy-link {
+    margin-left: 0;
+    width: 100%;
   }
 }
 
