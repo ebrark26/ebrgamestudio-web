@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EBR Game Studio</title>
-  <meta name="description" content="EBR Game Studio — İstanbul merkezli bağımsız mobil oyun stüdyosu. Creator Clicker: Idle Empire ve Yerli Yerinde / In Place." />
+  <meta name="description" content="EBR Game Studio — Türkiye merkezli bağımsız oyun stüdyosu. Creator Clicker: Idle Empire ve Yerli Yerinde / In Place." />
 
   <!-- Open Graph / Sosyal Paylaşım -->
   <meta property="og:title" content="EBR Game Studio" />
-  <meta property="og:description" content="İstanbul merkezli bağımsız mobil oyun stüdyosu." />
+  <meta property="og:description" content="Türkiye merkezli bağımsız oyun stüdyosu." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ebrgamestudio.com/" />
   <meta property="og:image" content="https://ebrgamestudio.com/assets/hero-studio.jpg" />
@@ -24,16 +24,16 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Üst Menü -->
+  <!-- Üst Menü + Scroll İlerleme Çizgisi -->
   <header class="site-header edge-b">
     <div class="nav-inner">
       <a href="#top" class="brand-link" aria-label="EBR Game Studio">
-        <svg height="36" viewBox="0 0 214 90" fill="none">
-          <path d="M10 6H64V20H26V27H56V41H26V48H64V62H10Z" fill="#ECE6DC" />
-          <path fill-rule="evenodd" clip-rule="evenodd" d="M72 6H108C121 6 127 12 127 21C127 27 123 31 118 33C125 35 130 40 130 47C130 56 122 62 109 62H72V6ZM88 18V29H104C110 29 112 27 112 24C112 21 110 18 104 18H88ZM88 39V51H106C113 51 115 49 115 45.5C115 42 113 39 106 39H88Z" fill="#ECE6DC" />
-          <rect x="138" y="6" width="22" height="22" fill="#DF612D" />
-          <path d="M160 6H181C195 6 202 13 202 22C202 30 197 35 189 37L204 62H179L160 44V62H138V40H160V28H176C181 28 184 26 184 23C184 20 181 18 176 18H160V6Z" fill="#ECE6DC" />
-          <text x="107" y="81" text-anchor="middle" fill="#ECE6DC" font-family="'Archivo', sans-serif" font-size="11.5" font-weight="600" letter-spacing="6.2">GAME STUDIO</text>
+        <svg height="34" viewBox="0 0 162 68" fill="none">
+          <path d="M6 4H46V13H16V21H40V30H16V39H46V48H6Z" fill="#ECE6DC" />
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M54 4H81C90 4 95 9 95 16C95 21 92 24 87 25.5C93 27 96 31 96 37C96 43.5 90.5 48 82 48H54V4ZM64 12.5V21.5H79C83 21.5 85 19.5 85 17C85 14.5 83 12.5 79 12.5H64ZM64 29.5V39.5H80C84.5 39.5 86.5 37.5 86.5 34.5C86.5 31.5 84.5 29.5 80 29.5H64Z" fill="#ECE6DC" />
+          <rect class="logo-square" x="104" y="4" width="16" height="16" fill="#DF612D" />
+          <path d="M120 4H137C147 4 153 9.5 153 17C153 23.5 149 27.5 142 29.5L154 48H139L120 34V48H104V31H120V20H134C138.5 20 141 18.5 141 16C141 13.5 138.5 12 134 12H120V4Z" fill="#ECE6DC" />
+          <text x="80" y="63" text-anchor="middle" fill="#ECE6DC" font-family="'Archivo', sans-serif" font-size="9.5" font-weight="600" letter-spacing="5.4">GAME STUDIO</text>
         </svg>
       </a>
 
@@ -50,6 +50,7 @@
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
       </div>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main>
@@ -63,8 +64,12 @@
       <div class="container">
         <div class="hero-bar">
           <div>
-            <h1 data-i18n="hero_title">Mobil oyunlar tasarlıyor ve geliştiriyoruz.</h1>
-            <p class="hero-sub" data-i18n="hero_sub">İstanbul merkezli bağımsız oyun stüdyosu.</p>
+            <h1>
+              <span data-i18n="hero_title">Kendine has dünyalar, akıcı oyunlar</span><span class="accent-dot">.</span>
+            </h1>
+            <p class="hero-sub" data-i18n="hero_sub">
+              Türkiye merkezli bağımsız oyun stüdyosu. Android'de yayında, yakında Steam ve App Store'da.
+            </p>
           </div>
           <div class="hero-right">
             <div class="hero-stats" data-i18n="hero_stats">2 Yayınlanan · 2 Simülasyon Geliştiriliyor</div>
@@ -81,28 +86,33 @@
       <!-- Yayınlanan Oyunlar -->
       <section id="games" class="section edge-b reveal">
         <div class="section-head">
-          <h2 data-i18n="sec_games">Oyunlar</h2>
-          <span class="section-meta">Android · <a href="https://play.google.com/store/apps/developer?id=EBR+Game+Studio" target="_blank" rel="noopener" class="quiet-accent-link">Google Play ↗</a></span>
+          <h2 class="heading-accent" data-i18n="sec_games">Oyunlar</h2>
+          <span class="section-meta">
+            Android · <a href="https://play.google.com/store/apps/developer?id=EBR+Game+Studio" target="_blank" rel="noopener" class="quiet-accent-link">Google Play ↗</a>
+          </span>
         </div>
 
         <div class="games-stack">
           <!-- Oyun 1: Creator Clicker: Idle Empire -->
-          <article class="stone-panel">
+          <article class="stone-panel" data-spotlight>
             <div class="game-grid">
               <div class="media-crop">
                 <img src="assets/games/creator-clicker.jpg" alt="Creator Clicker: Idle Empire" />
                 <span class="media-tag">Idle Tycoon</span>
               </div>
               <div class="game-info">
-                <h3>Creator Clicker: Idle Empire</h3>
+                <h3 class="game-title-ember">Creator Clicker: Idle Empire</h3>
                 <p data-i18n="g1_desc">
                   Sıfırdan içerik kanalı kurup ekipmanını yükselttiğin, izlenmeleri büyüterek kendi stüdyonu yönettiğin mobil idle tycoon oyunu.
                 </p>
                 <div class="game-platform" data-i18n="game_platform">Android · Ücretsiz</div>
                 <div class="game-actions">
-                  <a href="https://play.google.com/store/apps/details?id=com.ebrgamestudio.creatorclicker" target="_blank" rel="noopener" class="block-btn sm">Google Play ↗</a>
-                  <a href="https://ebrark26.github.io/creator-clicker-privacy/" target="_blank" rel="noopener" class="quiet-accent-link privacy-inline">
-                    <span data-i18n="privacy_link">Gizlilik Politikası</span> ↗
+                  <a href="https://play.google.com/store/apps/details?id=com.ebrgamestudio.creatorclicker" target="_blank" rel="noopener" class="play-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M4.5 2.7L19.8 11.5C20.4 11.8 20.4 12.6 19.8 12.9L4.5 21.7C3.9 22 3.2 21.6 3.2 20.9V3.5C3.2 2.8 3.9 2.4 4.5 2.7Z" />
+                    </svg>
+                    <span>Google Play</span>
+                    <span class="btn-arrow" aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
@@ -110,18 +120,21 @@
           </article>
 
           <!-- Oyun 2: Yerli Yerinde / In Place -->
-          <article class="stone-panel">
+          <article class="stone-panel" data-spotlight>
             <div class="game-grid reverse">
               <div class="game-info">
-                <h3>Yerli Yerinde / In Place</h3>
+                <h3 class="game-title-gold">Yerli Yerinde / In Place</h3>
                 <p data-i18n="g2_desc">
                   Eşyaları doğru yerine yerleştirip düzen kurduğun, sakin temposu ve dokunsal hissiyle öne çıkan mobil bulmaca oyunu.
                 </p>
                 <div class="game-platform" data-i18n="game_platform">Android · Ücretsiz</div>
                 <div class="game-actions">
-                  <a href="https://play.google.com/store/apps/details?id=com.ebrark.inplace" target="_blank" rel="noopener" class="block-btn sm">Google Play ↗</a>
-                  <a href="https://ebrark26.github.io/inplace-privacy/" target="_blank" rel="noopener" class="quiet-accent-link privacy-inline">
-                    <span data-i18n="privacy_link">Gizlilik Politikası</span> ↗
+                  <a href="https://play.google.com/store/apps/details?id=com.ebrark.inplace" target="_blank" rel="noopener" class="play-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M4.5 2.7L19.8 11.5C20.4 11.8 20.4 12.6 19.8 12.9L4.5 21.7C3.9 22 3.2 21.6 3.2 20.9V3.5C3.2 2.8 3.9 2.4 4.5 2.7Z" />
+                    </svg>
+                    <span>Google Play</span>
+                    <span class="btn-arrow" aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
@@ -137,28 +150,28 @@
       <!-- Geliştirilen Projeler -->
       <section id="indev" class="section edge-b reveal">
         <div class="section-head">
-          <h2 data-i18n="sec_indev">Geliştiriliyor</h2>
+          <h2 class="heading-accent" data-i18n="sec_indev">Geliştiriliyor</h2>
           <span class="section-meta" data-i18n="indev_sub">Yeni projeler</span>
         </div>
 
         <div class="indev-grid">
-          <article class="stone-panel">
+          <article class="stone-panel" data-spotlight>
             <div class="stage-row">
               <span class="sq" aria-hidden="true"></span>
               <span data-i18n="sim1_stage">Aktif Geliştirme</span>
             </div>
-            <h3 class="indev-title" data-i18n="sim1_title">İsimsiz Simülasyon #1</h3>
+            <h3 class="indev-title game-title-ember" data-i18n="sim1_title">İsimsiz Simülasyon #1</h3>
             <p class="indev-desc" data-i18n="sim1_desc">
               Derin sistem etkileşimleri ve uzun soluklu ilerleme üzerine kurulu yeni mobil simülasyon projemiz aktif geliştirme aşamasında.
             </p>
           </article>
 
-          <article class="stone-panel">
+          <article class="stone-panel" data-spotlight>
             <div class="stage-row early">
               <span class="sq muted" aria-hidden="true"></span>
               <span data-i18n="sim2_stage">Erken Geliştirme</span>
             </div>
-            <h3 class="indev-title" data-i18n="sim2_title">İsimsiz Simülasyon #2</h3>
+            <h3 class="indev-title game-title-gold" data-i18n="sim2_title">İsimsiz Simülasyon #2</h3>
             <p class="indev-desc" data-i18n="sim2_desc">
               Farklı bir dünya ve mekanik düzeni kuran ikinci simülasyon oyunumuz çekirdek tasarım ve prototip sürecinde.
             </p>
@@ -166,13 +179,35 @@
         </div>
       </section>
 
-      <!-- Stüdyo Hakkında -->
+      <!-- Stüdyo Hakkında (İzometrik E Amblemi + Platformlar) -->
       <section id="studio" class="section reveal">
         <div class="studio-grid">
-          <div>
-            <h2 class="studio-heading" data-i18n="sec_studio">Stüdyo</h2>
+          <div class="studio-intro-wrap">
+            <div class="studio-head-row">
+              <svg class="iso-emblem" viewBox="0 0 120 140" fill="none" aria-label="EBR İzometrik E Amblemi">
+                <polygon points="60,12 96,32 78,42 60,32 42,42 24,32" fill="#F5F0E6" />
+                <polygon points="24,32 42,42 42,68 24,58" fill="#DDD5C7" />
+                <polygon points="42,42 60,32 60,50 42,60" fill="#B8B0A2" />
+                <polygon points="78,42 96,32 96,46 78,56" fill="#DDD5C7" />
+                <polygon points="60,32 78,42 78,56 60,46" fill="#B8B0A2" />
+
+                <polygon points="24,78 42,68 42,98 60,108 42,118 24,108" fill="#DDD5C7" />
+                <polygon points="42,86 60,76 60,92 42,102" fill="#F5F0E6" />
+                <polygon points="60,92 78,82 96,92 60,112" fill="#F5F0E6" />
+                <polygon points="24,108 60,128 60,112 42,102" fill="#DDD5C7" />
+                <polygon points="60,112 96,92 96,108 60,128" fill="#B8B0A2" />
+
+                <g class="iso-cube">
+                  <polygon points="60,48 78,58 60,68 42,58" fill="#F07845" />
+                  <polygon points="42,58 60,68 60,88 42,78" fill="#DF612D" />
+                  <polygon points="60,68 78,58 78,78 60,88" fill="#B5481E" />
+                </g>
+              </svg>
+              <h2 class="heading-accent studio-heading" data-i18n="sec_studio">Stüdyo</h2>
+            </div>
+
             <p class="studio-body" data-i18n="studio_body">
-              EBR Game Studio, İstanbul merkezli bağımsız bir mobil oyun stüdyosu. Derinliği olan sistemleri sade, akıcı ve mobilde oynaması gerçekten keyifli oyunlara dönüştürmeye odaklanıyoruz. Tüm projelerimizi kendi içimizde tasarlayıp geliştiriyoruz.
+              EBR Game Studio, Türkiye merkezli bağımsız bir oyun stüdyosu. Derinliği olan sistemleri sade, akıcı ve oynaması gerçekten keyifli oyunlara dönüştürmeye odaklanıyoruz. Tüm projelerimizi kendi içimizde tasarlayıp geliştiriyoruz.
             </p>
           </div>
 
@@ -181,17 +216,35 @@
               <div class="fact-k" data-i18n="fact1_k">Odak</div>
               <div class="fact-v" data-i18n="fact1_v">Simülasyon, Tycoon & Bulmaca</div>
             </div>
-            <div class="fact-item edge-b">
-              <div class="fact-k" data-i18n="fact2_k">Platform</div>
-              <div class="fact-v">Android · Google Play</div>
-            </div>
+
             <div class="fact-item edge-b">
               <div class="fact-k" data-i18n="fact3_k">Konum</div>
-              <div class="fact-v" data-i18n="fact3_v">İstanbul, Türkiye</div>
+              <div class="fact-v" data-i18n="fact3_v">Türkiye</div>
             </div>
-            <div class="fact-item edge-b">
+
+            <div class="fact-item edge-b fact-wide">
+              <div class="fact-k" data-i18n="fact2_k">Platformlar</div>
+              <div class="platform-list">
+                <a href="https://play.google.com/store/apps/developer?id=EBR+Game+Studio" target="_blank" rel="noopener" class="platform-pill active">
+                  <span class="sq" aria-hidden="true"></span>
+                  <span>Google Play ↗</span>
+                </a>
+                <span class="platform-pill soon">
+                  <span class="sq muted" aria-hidden="true"></span>
+                  <span data-i18n="plat_steam">Steam · Yakında</span>
+                </span>
+                <span class="platform-pill soon">
+                  <span class="sq muted" aria-hidden="true"></span>
+                  <span data-i18n="plat_appstore">App Store · Yakında</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="fact-item edge-b fact-wide">
               <div class="fact-k" data-i18n="fact4_k">İletişim</div>
-              <div class="fact-v">ebrgamestudio@gmail.com</div>
+              <div class="fact-v">
+                <a href="mailto:ebrgamestudio@gmail.com" class="quiet-accent-link">ebrgamestudio@gmail.com ↗</a>
+              </div>
             </div>
           </div>
         </div>
@@ -199,24 +252,34 @@
     </div>
   </main>
 
-  <!-- Alt Kısım: İletişim & Gizlilik -->
+  <!-- Alt Kısım: Doğrudan Mail, Kopyala & Gizlilik -->
   <footer id="contact" class="site-footer edge-t">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <svg height="32" viewBox="0 0 214 90" fill="none" class="footer-logo" aria-hidden="true">
-            <path d="M10 6H64V20H26V27H56V41H26V48H64V62H10Z" fill="#ECE6DC" />
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M72 6H108C121 6 127 12 127 21C127 27 123 31 118 33C125 35 130 40 130 47C130 56 122 62 109 62H72V6ZM88 18V29H104C110 29 112 27 112 24C112 21 110 18 104 18H88ZM88 39V51H106C113 51 115 49 115 45.5C115 42 113 39 106 39H88Z" fill="#ECE6DC" />
-            <rect x="138" y="6" width="22" height="22" fill="#DF612D" />
-            <path d="M160 6H181C195 6 202 13 202 22C202 30 197 35 189 37L204 62H179L160 44V62H138V40H160V28H176C181 28 184 26 184 23C184 20 181 18 176 18H160V6Z" fill="#ECE6DC" />
-            <text x="107" y="81" text-anchor="middle" fill="#ECE6DC" font-family="'Archivo', sans-serif" font-size="11.5" font-weight="600" letter-spacing="6.2">GAME STUDIO</text>
+          <svg height="30" viewBox="0 0 162 68" fill="none" class="footer-logo" aria-hidden="true">
+            <path d="M6 4H46V13H16V21H40V30H16V39H46V48H6Z" fill="#ECE6DC" />
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M54 4H81C90 4 95 9 95 16C95 21 92 24 87 25.5C93 27 96 31 96 37C96 43.5 90.5 48 82 48H54V4ZM64 12.5V21.5H79C83 21.5 85 19.5 85 17C85 14.5 83 12.5 79 12.5H64ZM64 29.5V39.5H80C84.5 39.5 86.5 37.5 86.5 34.5C86.5 31.5 84.5 29.5 80 29.5H64Z" fill="#ECE6DC" />
+            <rect x="104" y="4" width="16" height="16" fill="#DF612D" />
+            <path d="M120 4H137C147 4 153 9.5 153 17C153 23.5 149 27.5 142 29.5L154 48H139L120 34V48H104V31H120V20H134C138.5 20 141 18.5 141 16C141 13.5 138.5 12 134 12H120V4Z" fill="#ECE6DC" />
+            <text x="80" y="63" text-anchor="middle" fill="#ECE6DC" font-family="'Archivo', sans-serif" font-size="9.5" font-weight="600" letter-spacing="5.4">GAME STUDIO</text>
           </svg>
 
           <div class="footer-email-row">
             <a href="mailto:ebrgamestudio@gmail.com" class="font-block quiet-accent-link footer-email">
               ebrgamestudio@gmail.com
             </a>
-            <button type="button" id="copy-btn" class="block-btn xs" data-i18n="copy_btn">Kopyala</button>
+            <div class="footer-email-actions">
+              <a href="mailto:ebrgamestudio@gmail.com" class="play-btn xs">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+                <span data-i18n="send_email_btn">E-posta Gönder</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <button type="button" id="copy-btn" class="block-btn xs" data-i18n="copy_btn">Kopyala</button>
+            </div>
           </div>
         </div>
 
@@ -238,6 +301,8 @@
         <!-- Sosyal medya linkleri açılınca yanına <a href="..."> ekle (Instagram, X, YouTube) -->
         <div class="footer-socials">
           <a href="https://play.google.com/store/apps/developer?id=EBR+Game+Studio" target="_blank" rel="noopener" class="quiet-accent-link">Google Play ↗</a>
+          <span class="social-soon" data-i18n="plat_steam">Steam · Yakında</span>
+          <span class="social-soon" data-i18n="plat_appstore">App Store · Yakında</span>
         </div>
       </div>
     </div>

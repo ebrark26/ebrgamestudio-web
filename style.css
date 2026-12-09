@@ -9,11 +9,15 @@
   --surface-hover: #22201C;
   --footer: #171512;
   --ink: #ECE6DC;
+  --heading-ink: #F5EFE4;
   --muted: #9A9389;
   --ash: #666058;
   --edge: rgba(236, 230, 220, 0.08);
-  --edge-hover: rgba(236, 230, 220, 0.14);
+  --edge-hover: rgba(236, 230, 220, 0.16);
   --accent: #DF612D;
+  --accent-hover: #EE743E;
+  --ember: #F2864B;
+  --gold: #EBC074;
 
   --font-display: "Archivo", system-ui, -apple-system, sans-serif;
   --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
@@ -33,6 +37,7 @@ body {
   margin: 0;
   background-color: var(--bg);
   color: var(--ink);
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.65;
@@ -68,7 +73,7 @@ a {
   border-bottom: 1px solid var(--edge);
 }
 
-/* ---------- Header ---------- */
+/* ---------- Header & Scroll İlerleme Çizgisi ---------- */
 .site-header {
   position: sticky;
   top: 0;
@@ -80,7 +85,7 @@ a {
 .nav-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 16px 32px;
+  padding: 15px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -92,6 +97,39 @@ a {
   align-items: center;
   text-decoration: none;
   flex-shrink: 0;
+}
+
+/* Logo R harfindeki turuncu kare mekanik tık animasyonu */
+.brand-link .logo-square {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), fill 180ms ease;
+}
+
+.brand-link:hover .logo-square {
+  transform: translateY(-2px) scale(1.06);
+  fill: var(--accent-hover);
+}
+
+.brand-link.logo-snap .logo-square {
+  animation: squareClick 560ms cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+}
+
+@keyframes squareClick {
+  0% { transform: translateY(-6px); opacity: 0; }
+  65% { transform: translateY(1.5px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0%;
+  background-color: var(--accent);
+  pointer-events: none;
+  transition: width 80ms linear;
 }
 
 .nav-links {
@@ -186,6 +224,11 @@ a {
 .hero-bar h1 {
   font-size: clamp(2rem, 4.4vw, 3.3rem);
   line-height: 1.06;
+  color: var(--heading-ink);
+}
+
+.accent-dot {
+  color: var(--accent);
 }
 
 .hero-sub {
@@ -221,21 +264,54 @@ a {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 180ms ease;
+  transition: background-color 180ms ease, transform 180ms ease;
 }
 
 .block-btn:hover {
   background-color: var(--accent);
-}
-
-.block-btn.sm {
-  padding: 9px 18px;
-  font-size: 12px;
+  transform: translateY(-1px);
 }
 
 .block-btn.xs {
   padding: 7px 14px;
   font-size: 12px;
+}
+
+/* Renkli Marka CTA Butonu (Google Play & E-posta Gönder) */
+.play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--accent);
+  color: #131210;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.play-btn.xs {
+  padding: 7px 14px;
+  font-size: 12px;
+}
+
+.play-btn:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.play-btn .btn-arrow {
+  display: inline-block;
+  transition: transform 180ms ease;
+}
+
+.play-btn:hover .btn-arrow {
+  transform: translate(2px, -2px);
 }
 
 .quiet-accent-link {
@@ -248,7 +324,7 @@ a {
   color: var(--accent);
 }
 
-/* ---------- Sections ---------- */
+/* ---------- Sections & Renkli Başlık Çizgisi ---------- */
 .section {
   padding: 72px 0;
 }
@@ -262,8 +338,25 @@ a {
   margin-bottom: 32px;
 }
 
-.section-head h2 {
+.section-head h2,
+.studio-heading {
   font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  color: var(--heading-ink);
+}
+
+.heading-accent {
+  position: relative;
+  padding-left: 16px;
+}
+
+.heading-accent::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.14em;
+  bottom: 0.14em;
+  width: 4px;
+  background-color: var(--accent);
 }
 
 .section-meta {
@@ -271,12 +364,38 @@ a {
   color: var(--muted);
 }
 
+/* ---------- Sculpted Stone Panels + Cursor Warm-Lamp Spotlight ---------- */
 .stone-panel {
+  position: relative;
+  overflow: hidden;
   background-color: var(--surface);
   border: 1px solid var(--edge);
   border-radius: 8px;
   padding: 24px;
   transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.stone-panel[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(223, 97, 45, 0.085),
+    transparent 70%
+  );
+  transition: opacity 280ms ease;
+}
+
+.stone-panel[data-spotlight]:hover::after {
+  opacity: 1;
+}
+
+.stone-panel > * {
+  position: relative;
+  z-index: 1;
 }
 
 .stone-panel:hover {
@@ -314,18 +433,19 @@ a {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.01);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stone-panel:hover .media-crop img {
-  transform: scale(1.02);
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.03);
 }
 
 .media-tag {
   position: absolute;
   bottom: 12px;
   left: 12px;
-  background: rgba(19, 18, 16, 0.86);
+  background: rgba(19, 18, 16, 0.88);
   color: var(--ink);
   padding: 4px 10px;
   border-radius: 4px;
@@ -337,6 +457,14 @@ a {
   font-size: clamp(1.5rem, 2.4vw, 1.9rem);
   line-height: 1.15;
   margin-bottom: 14px;
+}
+
+.game-title-ember {
+  color: var(--ember);
+}
+
+.game-title-gold {
+  color: var(--gold);
 }
 
 .game-info p {
@@ -354,12 +482,8 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   margin-top: 18px;
-}
-
-.privacy-inline {
-  font-size: 12px;
 }
 
 /* ---------- In Development ---------- */
@@ -405,7 +529,7 @@ a {
   font-size: 15px;
 }
 
-/* ---------- Studio ---------- */
+/* ---------- Studio & İzometrik E Amblemi ---------- */
 .studio-grid {
   display: grid;
   grid-template-columns: 7fr 5fr;
@@ -413,9 +537,33 @@ a {
   align-items: start;
 }
 
-.studio-heading {
-  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
-  margin-bottom: 16px;
+.studio-head-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.iso-emblem {
+  width: 48px;
+  height: 56px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.iso-emblem .iso-cube {
+  animation: cubeFloat 4.5s ease-in-out infinite;
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.studio-intro-wrap:hover .iso-emblem .iso-cube {
+  animation-play-state: paused;
+  transform: translateY(-6px);
+}
+
+@keyframes cubeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3.5px); }
 }
 
 .studio-body {
@@ -434,16 +582,49 @@ a {
   padding-bottom: 16px;
 }
 
+.fact-wide {
+  grid-column: 1 / -1;
+}
+
 .fact-k {
   font-size: 12px;
   color: var(--ash);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .fact-v {
   font-size: 14px;
   font-weight: 500;
   word-break: break-word;
+}
+
+.platform-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.platform-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background-color: var(--surface);
+  border: 1px solid var(--edge);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.platform-pill.active:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.platform-pill.soon {
+  color: var(--muted);
 }
 
 /* ---------- Footer ---------- */
@@ -468,12 +649,19 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 14px 18px;
 }
 
 .footer-email {
   font-size: clamp(1.2rem, 2.4vw, 1.55rem);
   word-break: break-all;
+}
+
+.footer-email-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 .footer-heading {
@@ -503,20 +691,26 @@ a {
 .footer-socials {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 20px;
   color: var(--muted);
 }
 
-/* ---------- Subtle Scroll Reveal ---------- */
+.social-soon {
+  color: var(--ash);
+}
+
+/* ---------- Mimari Scroll Reveal ---------- */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 420ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(16px);
+  clip-path: inset(0 0 8% 0);
+  transition: opacity 480ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1), clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+  clip-path: inset(0 0 0% 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -527,7 +721,13 @@ a {
   .reveal {
     opacity: 1;
     transform: none;
+    clip-path: none;
     transition: none;
+  }
+
+  .brand-link.logo-snap .logo-square,
+  .iso-emblem .iso-cube {
+    animation: none;
   }
 
   .stone-panel:hover .media-crop img {
@@ -590,6 +790,6 @@ a {
   }
 
   .footer-socials {
-    gap: 16px;
+    gap: 14px;
   }
 }
