@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EBR Game Studio — Dil, Modal, Video Hover, Scrollspy, Basın Kiti & Etkileşimler
+   EBR Game Studio — Dil, Modal, Video Hover, Scrollspy & Etkileşimler
    ========================================================================== */
 
 // Gerçek oyun ekran görüntülerini veya kısa MP4/WebM önizleme kliplerini buradan ekleyebilirsin.
@@ -106,7 +106,7 @@ const translations = {
       "Farklı bir dünya ve mekanik düzeni kuran ikinci simülasyon oyunumuz çekirdek tasarım ve prototip sürecinde.",
     devlog_title: "Stüdyo Günlüğü",
     log1_date: "Ara 2026",
-    log1_text: "ebrgamestudio.com yeni kimliğiyle yayında — basın kiti ve oyun sayfaları eklendi.",
+    log1_text: "ebrgamestudio.com yeni kimliğiyle yayında.",
     log2_date: "Kas 2026",
     log2_text: "Gizli Simülasyon Oyunu #1 çekirdek sistem döngüsü ve denge testleri sürüyor.",
     log3_date: "Eki 2026",
@@ -122,33 +122,10 @@ const translations = {
     fact4_k: "İletişim",
     plat_steam: "Steam · Yakında",
     plat_appstore: "App Store · Yakında",
-    footer_privacy: "Gizlilik & Basın",
-    press_kit_link: "Basın Kiti ↗",
+    footer_privacy: "Gizlilik Politikaları",
     send_email_btn: "E-posta Gönder",
     copy_btn: "Kopyala",
     copied_btn: "Kopyalandı",
-    press_back: "← Ana Sayfa",
-    press_title: "Basın Kiti",
-    press_lead:
-      "EBR Game Studio hakkında haber, video veya inceleme içeriklerinde kullanabileceğiniz resmi logolar, renk kodları ve görseller.",
-    press_copy_bio: "Stüdyo Özetini Kopyala",
-    press_bio_text:
-      "EBR Game Studio, Türkiye merkezli bağımsız bir oyun stüdyosudur. Android'de yayında olan Viral Fenomen: Idle Tycoon ve Derle Topla: Düzen Bulmacası'nın ardından yeni simülasyon projeleriyle Steam ve App Store'a hazırlanmaktadır. İletişim: ebrgamestudio@gmail.com — https://ebrgamestudio.com",
-    press_logos_title: "Logolar ve Amblem",
-    press_logo_wordmark: "Ana Logo (Wordmark)",
-    press_logo_mark: "İzometrik E Amblemi",
-    press_logo_icon: "Kare İkon / Favicon",
-    press_download: "İndir",
-    press_colors_title: "Renk Paleti",
-    press_colors_hint: "Kopyalamak için tıkla",
-    swatch_bg: "Ana Zemin",
-    swatch_surface: "Kart Yüzeyi",
-    swatch_ink: "Kemik Beyazı",
-    swatch_accent: "Yanık Terracotta",
-    swatch_gold: "Altın Ahşap",
-    press_art_title: "Görseller",
-    press_art_hero: "Stüdyo Ana Görseli",
-    press_contact_title: "Basın İletişimi",
     toast_secret: "EBR — Çekirdek tasarım modülü açıldı."
   },
   en: {
@@ -185,7 +162,7 @@ const translations = {
       "Our second simulation project, set in a distinct world, currently in core design and systems prototyping.",
     devlog_title: "Studio Log",
     log1_date: "Dec 2026",
-    log1_text: "ebrgamestudio.com launched with a fresh identity, press kit, and game details.",
+    log1_text: "ebrgamestudio.com launched with our new studio identity.",
     log2_date: "Nov 2026",
     log2_text: "Secret Simulation Game #1 core systems loop and balance testing underway.",
     log3_date: "Oct 2026",
@@ -201,33 +178,10 @@ const translations = {
     fact4_k: "Contact",
     plat_steam: "Steam · Soon",
     plat_appstore: "App Store · Soon",
-    footer_privacy: "Privacy & Press",
-    press_kit_link: "Press Kit ↗",
+    footer_privacy: "Privacy Policies",
     send_email_btn: "Send Email",
     copy_btn: "Copy",
     copied_btn: "Copied",
-    press_back: "← Home",
-    press_title: "Press Kit",
-    press_lead:
-      "Official logos, color tokens, and high-resolution artwork for coverage, reviews, and creator features about EBR Game Studio.",
-    press_copy_bio: "Copy Studio Bio",
-    press_bio_text:
-      "EBR Game Studio is an independent game studio based in Turkey. Following mobile releases Creator Clicker: Idle Empire and Shipshape: Tidy Up Puzzle on Android, the studio is preparing upcoming simulation titles for Steam and the App Store. Contact: ebrgamestudio@gmail.com — https://ebrgamestudio.com",
-    press_logos_title: "Logos & Emblem",
-    press_logo_wordmark: "Primary Logo (Wordmark)",
-    press_logo_mark: "Isometric E Emblem",
-    press_logo_icon: "Square Icon / Favicon",
-    press_download: "Download",
-    press_colors_title: "Color Palette",
-    press_colors_hint: "Click to copy",
-    swatch_bg: "Primary Ground",
-    swatch_surface: "Card Surface",
-    swatch_ink: "Bone Ink",
-    swatch_accent: "Burnt Terracotta",
-    swatch_gold: "Warm Gold",
-    press_art_title: "Artwork",
-    press_art_hero: "Studio Key Art",
-    press_contact_title: "Press Contact",
     toast_secret: "EBR — Core design module unlocked."
   }
 };
@@ -593,37 +547,6 @@ function initHoverVideos() {
   });
 }
 
-function initPressKit() {
-  const bioBtn = document.getElementById("copy-bio-btn");
-  if (bioBtn) {
-    let bioTimer;
-    bioBtn.addEventListener("click", () => {
-      copyText(translations[currentLang].press_bio_text);
-      const label = bioBtn.querySelector("span");
-      if (label) label.textContent = translations[currentLang].copied_btn;
-      clearTimeout(bioTimer);
-      bioTimer = setTimeout(() => {
-        if (label) label.textContent = translations[currentLang].press_copy_bio;
-      }, 1600);
-    });
-  }
-
-  document.querySelectorAll(".swatch-btn").forEach((btn) => {
-    let timer;
-    btn.addEventListener("click", () => {
-      const hex = btn.dataset.hex;
-      const hexLabel = btn.querySelector(".swatch-hex");
-      if (!hex || !hexLabel) return;
-      copyText(hex);
-      hexLabel.textContent = translations[currentLang].copied_btn;
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        hexLabel.textContent = hex;
-      }, 1400);
-    });
-  });
-}
-
 function initEasterEgg() {
   const emblem = document.getElementById("studio-emblem");
   const toast = document.getElementById("studio-toast");
@@ -683,6 +606,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollspy();
   initGameModal();
   initHoverVideos();
-  initPressKit();
   initEasterEgg();
 });

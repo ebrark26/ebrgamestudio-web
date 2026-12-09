@@ -15,8 +15,7 @@ Bu doküman `ebrgamestudio.com` sitesinin görsel kimliğini ve tasarım kuralla
 - **Konum / Dil:** `Türkiye` / `Turkey` (TR + EN)
 
 ## 3. Dosyalar & Sayfalar
-- **`index.html` / `style.css` / `main.js`:** Ana vitrin, Oyun Detay Modalı, Geliştirme Günlüğü, mobil çekmece menü, scrollspy ve ince Easter egg.
-- **`press.html`:** Basın & yayıncı kiti (logolar, renk paleti, görseller).
+- **`index.html` / `style.css` / `main.js`:** Ana vitrin, Oyun Detay Modalı, Stüdyo Günlüğü, mobil çekmece menü, scrollspy ve ince Easter egg.
 - **`404.html`:** Özel koyu tema 404 sayfası.
 - **`app-ads.txt`:** AdMob & Google Play doğrulama dosyası.
 
