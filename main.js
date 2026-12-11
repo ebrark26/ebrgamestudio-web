@@ -1,11 +1,12 @@
 /* ==========================================================================
-   EBR Game Studio — Dil, Modal, Video Hover, Scrollspy & Etkileşimler
+   EBR Game Studio — Dil, Tema, Split-Spine, Modal, SSS & Etkileşimler
    ========================================================================== */
 
 // Gerçek oyun ekran görüntülerini veya kısa MP4/WebM önizleme kliplerini buradan ekleyebilirsin.
 const GAME_DATA = {
   "creator-clicker": {
     colorClass: "game-title-ember",
+    accentVar: "var(--ember)",
     cover: "assets/games/creator-clicker.jpg",
     gallery: [
       "assets/games/creator-clicker.jpg"
@@ -39,6 +40,7 @@ const GAME_DATA = {
   },
   shipshape: {
     colorClass: "game-title-gold",
+    accentVar: "var(--gold)",
     cover: "assets/games/inplace.jpg",
     gallery: [
       "assets/games/inplace.jpg"
@@ -76,6 +78,7 @@ const translations = {
     nav_games: "Oyunlar",
     nav_indev: "Geliştiriliyor",
     nav_studio: "Stüdyo",
+    nav_faq: "SSS",
     nav_contact: "İletişim",
     hero_title: "Kendine has dünyalar, akıcı oyunlar",
     hero_sub:
@@ -104,6 +107,7 @@ const translations = {
     sim2_title: "Gizli Simülasyon Oyunu #2",
     sim2_desc:
       "Farklı bir dünya ve mekanik düzeni kuran ikinci simülasyon oyunumuz çekirdek tasarım ve prototip sürecinde.",
+    sim_targets: "Android · Steam · App Store",
     devlog_title: "Stüdyo Günlüğü",
     log1_date: "Ara 2026",
     log1_text: "ebrgamestudio.com yeni kimliğiyle yayında.",
@@ -122,16 +126,34 @@ const translations = {
     fact4_k: "İletişim",
     plat_steam: "Steam · Yakında",
     plat_appstore: "App Store · Yakında",
+    sec_faq: "Sık Sorulan Sorular",
+    faq_sub: "Kısa yanıtlar",
+    faq1_q: "Oyunlarınız ücretsiz mi?",
+    faq1_a:
+      "Evet, şu an Google Play'de yayında olan tüm mobil oyunlarımız ücretsiz olarak indirilebilir ve oynanabilir.",
+    faq2_q: "App Store ve Steam sürümleri ne zaman çıkacak?",
+    faq2_a:
+      "Mevcut oyunların iOS uyarlamaları ve yeni simülasyon projelerimizin Steam sürümleri geliştirme takvimimizde yer alıyor; hazır oldukça buradan duyuracağız.",
+    faq3_q: "Hata bildirimi veya öneri için nasıl ulaşabilirim?",
+    faq3_a:
+      "Oyun adı ve cihaz bilginizle birlikte doğrudan ebrgamestudio@gmail.com adresine e-posta gönderebilirsiniz; tüm geri bildirimleri okuyoruz.",
+    faq4_q: "Oyuncu verileri nasıl işleniyor?",
+    faq4_a:
+      "Bu web sitesi çerez kullanmaz veya kişisel veri toplamaz. Oyunlarımızın ayrıntılı veri ve gizlilik politikalarına alt kısımdaki bağlantılardan ulaşabilirsiniz.",
     footer_privacy: "Gizlilik Politikaları",
     send_email_btn: "E-posta Gönder",
     copy_btn: "Kopyala",
     copied_btn: "Kopyalandı",
+    theme_to_light: "Açık temaya geç",
+    theme_to_dark: "Koyu temaya geç",
+    scroll_top_label: "Sayfanın başına dön",
     toast_secret: "EBR — Çekirdek tasarım modülü açıldı."
   },
   en: {
     nav_games: "Games",
     nav_indev: "In Development",
     nav_studio: "Studio",
+    nav_faq: "FAQ",
     nav_contact: "Contact",
     hero_title: "Distinct worlds, tactile games",
     hero_sub:
@@ -160,6 +182,7 @@ const translations = {
     sim2_title: "Secret Simulation Game #2",
     sim2_desc:
       "Our second simulation project, set in a distinct world, currently in core design and systems prototyping.",
+    sim_targets: "Android · Steam · App Store",
     devlog_title: "Studio Log",
     log1_date: "Dec 2026",
     log1_text: "ebrgamestudio.com launched with our new studio identity.",
@@ -178,10 +201,27 @@ const translations = {
     fact4_k: "Contact",
     plat_steam: "Steam · Soon",
     plat_appstore: "App Store · Soon",
+    sec_faq: "Frequently Asked Questions",
+    faq_sub: "Quick answers",
+    faq1_q: "Are your games free to play?",
+    faq1_a:
+      "Yes — all of our released mobile titles on Google Play are free to download and play.",
+    faq2_q: "When are App Store and Steam releases coming?",
+    faq2_a:
+      "iOS ports and Steam editions for our upcoming simulation titles are on our roadmap and will be announced here as each milestone nears release.",
+    faq3_q: "How can I report a bug or send feedback?",
+    faq3_a:
+      "Email us directly at ebrgamestudio@gmail.com with the game name and your device details — we read every message.",
+    faq4_q: "How is player data handled?",
+    faq4_a:
+      "This website uses no tracking cookies and collects no personal data. Individual game privacy policies are linked directly in the footer below.",
     footer_privacy: "Privacy Policies",
     send_email_btn: "Send Email",
     copy_btn: "Copy",
     copied_btn: "Copied",
+    theme_to_light: "Switch to light theme",
+    theme_to_dark: "Switch to dark theme",
+    scroll_top_label: "Back to top",
     toast_secret: "EBR — Core design module unlocked."
   }
 };
@@ -220,6 +260,19 @@ function copyTextFallback(text) {
   document.body.removeChild(area);
 }
 
+function syncControlLabels() {
+  const dict = translations[currentLang];
+  const themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) {
+    const isLight = document.documentElement.dataset.theme === "light";
+    themeBtn.setAttribute("aria-label", isLight ? dict.theme_to_dark : dict.theme_to_light);
+  }
+  const topBtn = document.getElementById("scroll-top-btn");
+  if (topBtn) {
+    topBtn.setAttribute("aria-label", dict.scroll_top_label);
+  }
+}
+
 function applyLanguage(lang) {
   const safeLang = translations[lang] ? lang : "tr";
   currentLang = safeLang;
@@ -239,6 +292,8 @@ function applyLanguage(lang) {
     btn.classList.toggle("active", isActive);
     btn.setAttribute("aria-pressed", String(isActive));
   });
+
+  syncControlLabels();
 
   if (activeModalGameId) {
     renderModalContent(activeModalGameId);
@@ -266,6 +321,49 @@ function initLanguage() {
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+  });
+}
+
+function initThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+
+  btn.addEventListener("click", () => {
+    const isLight = document.documentElement.dataset.theme === "light";
+    if (isLight) {
+      delete document.documentElement.dataset.theme;
+    } else {
+      document.documentElement.dataset.theme = "light";
+    }
+    syncControlLabels();
+    try {
+      localStorage.setItem("ebr_theme", isLight ? "dark" : "light");
+    } catch {
+      // Sessizce geç
+    }
+  });
+}
+
+function initSpineAccordion() {
+  const panels = Array.from(document.querySelectorAll(".spine-panel"));
+  if (!panels.length) return;
+
+  const activate = (target) => {
+    panels.forEach((panel) => {
+      const open = panel === target;
+      panel.classList.toggle("is-open", open);
+      panel.setAttribute("aria-expanded", String(open));
+    });
+  };
+
+  panels.forEach((panel) => {
+    panel.addEventListener("click", () => activate(panel));
+    panel.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        activate(panel);
+      }
+    });
   });
 }
 
@@ -302,7 +400,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0.08 }
   );
 
   items.forEach((el) => observer.observe(el));
@@ -333,12 +431,28 @@ function initScrollProgress() {
   update();
 }
 
+function initScrollTop() {
+  const btn = document.getElementById("scroll-top-btn");
+  if (!btn) return;
+
+  const update = () => {
+    btn.hidden = window.scrollY < 420;
+  };
+
+  window.addEventListener("scroll", update, { passive: true });
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  });
+  update();
+}
+
 function initCardSpotlights() {
   if (prefersReducedMotion()) return;
   if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) return;
 
   document.querySelectorAll("[data-spotlight]").forEach((card) => {
     const media = card.querySelector(".media-crop img");
+    const emblem = card.querySelector(".iso-emblem");
 
     card.addEventListener("mousemove", (event) => {
       const rect = card.getBoundingClientRect();
@@ -353,12 +467,23 @@ function initCardSpotlights() {
         media.style.setProperty("--px", `${nx.toFixed(1)}px`);
         media.style.setProperty("--py", `${ny.toFixed(1)}px`);
       }
+
+      if (emblem) {
+        const ry = (x / rect.width - 0.5) * 14;
+        const rx = (y / rect.height - 0.5) * -14;
+        emblem.style.setProperty("--rx", `${rx.toFixed(1)}deg`);
+        emblem.style.setProperty("--ry", `${ry.toFixed(1)}deg`);
+      }
     });
 
     card.addEventListener("mouseleave", () => {
       if (media) {
         media.style.setProperty("--px", "0px");
         media.style.setProperty("--py", "0px");
+      }
+      if (emblem) {
+        emblem.style.setProperty("--rx", "0deg");
+        emblem.style.setProperty("--ry", "0deg");
       }
     });
   });
@@ -426,6 +551,11 @@ function renderModalContent(gameId) {
   const game = GAME_DATA[gameId];
   if (!game) return;
   const copy = game[currentLang] || game.tr;
+
+  const modalDialog = document.querySelector(".game-modal");
+  if (modalDialog && game.accentVar) {
+    modalDialog.style.setProperty("--modal-accent", game.accentVar);
+  }
 
   const heroImg = document.getElementById("modal-hero-img");
   const thumbsWrap = document.getElementById("modal-thumbs");
@@ -597,9 +727,12 @@ function initEasterEgg() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initLanguage();
+  initThemeToggle();
+  initSpineAccordion();
   initCopyEmail();
   initScrollReveal();
   initScrollProgress();
+  initScrollTop();
   initCardSpotlights();
   initLogoSnap();
   initMobileMenu();

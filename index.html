@@ -16,12 +16,17 @@
   <!-- Sekme İkonu (Favicon) -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon-ebr.svg" />
 
+  <!-- İlk boyamada tema sıçramasını önle -->
+  <script>
+    try { if (localStorage.getItem("ebr_theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+  </script>
+
   <!-- Fontlar: Archivo & DM Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
   <!-- Üst Menü + Scroll İlerleme Çizgisi -->
@@ -29,11 +34,11 @@
     <div class="nav-inner">
       <a href="#top" class="brand-link" aria-label="EBR Game Studio">
         <svg height="32" viewBox="0 0 132 56" fill="none">
-          <path d="M4 4H34V11.5H11.5V18.2H30V25.7H11.5V32.5H34V40H4Z" fill="#ECE6DC" />
-          <path fill-rule="evenodd" clip-rule="evenodd" d="M42 4H63C70 4 74 8 74 13.5C74 17.5 71.5 20 67.5 21.5C72 22.8 75 26 75 31C75 36.5 70.5 40 63.5 40H42V4ZM49.5 11V18.5H61.5C64.5 18.5 66 17 66 14.8C66 12.6 64.5 11 61.5 11H49.5ZM49.5 25.5V33H62.5C65.8 33 67.3 31.3 67.3 29.2C67.3 27.1 65.8 25.5 62.5 25.5H49.5Z" fill="#ECE6DC" />
-          <rect class="logo-square" x="82" y="4" width="12" height="12" fill="#DF612D" />
-          <path d="M94 4H111.5C119.5 4 124.5 8.5 124.5 14.8C124.5 20.2 121 23.8 115.5 25.2L126 40H113L94 27.5V40H82V25.5H94V16H109C112.5 16 114.8 14.8 114.8 13.2C114.8 11.6 112.5 10.5 109 10.5H94V4Z" fill="#ECE6DC" />
-          <text x="65" y="52" text-anchor="middle" fill="#C9C1B5" font-family="'Archivo', sans-serif" font-size="8.2" font-weight="600" letter-spacing="4.6">GAME STUDIO</text>
+          <path d="M4 4H34V11.5H11.5V18.2H30V25.7H11.5V32.5H34V40H4Z" fill="var(--logo-ink)" />
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M42 4H63C70 4 74 8 74 13.5C74 17.5 71.5 20 67.5 21.5C72 22.8 75 26 75 31C75 36.5 70.5 40 63.5 40H42V4ZM49.5 11V18.5H61.5C64.5 18.5 66 17 66 14.8C66 12.6 64.5 11 61.5 11H49.5ZM49.5 25.5V33H62.5C65.8 33 67.3 31.3 67.3 29.2C67.3 27.1 65.8 25.5 62.5 25.5H49.5Z" fill="var(--logo-ink)" />
+          <rect class="logo-square" x="82" y="4" width="12" height="12" fill="var(--accent)" />
+          <path d="M94 4H111.5C119.5 4 124.5 8.5 124.5 14.8C124.5 20.2 121 23.8 115.5 25.2L126 40H113L94 27.5V40H82V25.5H94V16H109C112.5 16 114.8 14.8 114.8 13.2C114.8 11.6 112.5 10.5 109 10.5H94V4Z" fill="var(--logo-ink)" />
+          <text x="65" y="52" text-anchor="middle" fill="var(--logo-sub)" font-family="'Archivo', sans-serif" font-size="8.2" font-weight="600" letter-spacing="4.6">GAME STUDIO</text>
         </svg>
       </a>
 
@@ -41,6 +46,7 @@
         <a href="#games" class="nav-item" data-i18n="nav_games">Oyunlar</a>
         <a href="#indev" class="nav-item" data-i18n="nav_indev">Geliştiriliyor</a>
         <a href="#studio" class="nav-item" data-i18n="nav_studio">Stüdyo</a>
+        <a href="#faq" class="nav-item" data-i18n="nav_faq">SSS</a>
         <a href="#contact" class="nav-item" data-i18n="nav_contact">İletişim</a>
       </nav>
 
@@ -50,6 +56,16 @@
           <span class="lang-sep" aria-hidden="true">/</span>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
+
+        <button type="button" id="theme-toggle" class="icon-toggle-btn" aria-label="Açık temaya geç">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
 
         <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menü">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -64,6 +80,7 @@
       <a href="#games" class="mobile-drawer-link" data-i18n="nav_games">Oyunlar</a>
       <a href="#indev" class="mobile-drawer-link" data-i18n="nav_indev">Geliştiriliyor</a>
       <a href="#studio" class="mobile-drawer-link" data-i18n="nav_studio">Stüdyo</a>
+      <a href="#faq" class="mobile-drawer-link" data-i18n="nav_faq">SSS</a>
       <a href="#contact" class="mobile-drawer-link" data-i18n="nav_contact">İletişim</a>
     </div>
 
@@ -100,7 +117,7 @@
     </section>
 
     <div class="container">
-      <!-- Yayınlanan Oyunlar -->
+      <!-- Yayınlanan Oyunlar (Oyuna Özel Alt Vurgu Çizgisi) -->
       <section id="games" class="section edge-b reveal">
         <div class="section-head">
           <h2 class="heading-accent" data-i18n="sec_games">Oyunlar</h2>
@@ -111,7 +128,7 @@
 
         <div class="games-stack">
           <!-- Oyun 1: Viral Fenomen: Idle Tycoon / Creator Clicker: Idle Empire -->
-          <article class="stone-panel" data-spotlight>
+          <article class="stone-panel game-accent-card" data-accent-key="ember" data-spotlight>
             <div class="game-grid">
               <div class="media-crop is-clickable" data-game="creator-clicker" role="button" tabindex="0" aria-label="Viral Fenomen: Idle Tycoon detaylarını aç">
                 <img src="assets/games/creator-clicker.jpg" alt="Viral Fenomen: Idle Tycoon" />
@@ -145,7 +162,7 @@
           </article>
 
           <!-- Oyun 2: Derle Topla: Düzen Bulmacası / Shipshape: Tidy Up Puzzle -->
-          <article class="stone-panel" data-spotlight>
+          <article class="stone-panel game-accent-card" data-accent-key="gold" data-spotlight>
             <div class="game-grid reverse">
               <div class="game-info">
                 <h3 class="game-title-gold" data-i18n="g2_title">Derle Topla: Düzen Bulmacası</h3>
@@ -180,34 +197,54 @@
         </div>
       </section>
 
-      <!-- Geliştirilen Projeler + Stüdyo Günlüğü -->
+      <!-- Geliştirilen Projeler: Yatay Split-Spine Akordeon + Stüdyo Günlüğü -->
       <section id="indev" class="section edge-b reveal">
         <div class="section-head">
           <h2 class="heading-accent" data-i18n="sec_indev">Geliştiriliyor</h2>
           <span class="section-meta" data-i18n="indev_sub">Yeni projeler</span>
         </div>
 
-        <div class="indev-grid">
-          <article class="stone-panel" data-spotlight>
-            <div class="stage-row">
+        <div class="spine-showcase">
+          <!-- Spine 1 -->
+          <article class="stone-panel spine-panel is-open" data-spine="sim1" data-accent-key="ember" data-spotlight role="button" tabindex="0" aria-expanded="true">
+            <div class="spine-collapsed">
+              <span class="spine-plus" aria-hidden="true">+</span>
+              <span class="spine-rail-title" data-i18n="sim1_title">Gizli Simülasyon Oyunu #1</span>
               <span class="sq" aria-hidden="true"></span>
-              <span data-i18n="sim1_stage">Aktif Geliştirme</span>
             </div>
-            <h3 class="indev-title game-title-ember" data-i18n="sim1_title">Gizli Simülasyon Oyunu #1</h3>
-            <p class="indev-desc" data-i18n="sim1_desc">
-              Derin sistem etkileşimleri ve uzun soluklu ilerleme üzerine kurulu yeni simülasyon projemiz aktif geliştirme aşamasında.
-            </p>
+
+            <div class="spine-expanded">
+              <div class="stage-row">
+                <span class="sq" aria-hidden="true"></span>
+                <span data-i18n="sim1_stage">Aktif Geliştirme</span>
+              </div>
+              <h3 class="indev-title game-title-ember" data-i18n="sim1_title">Gizli Simülasyon Oyunu #1</h3>
+              <p class="indev-desc" data-i18n="sim1_desc">
+                Derin sistem etkileşimleri ve uzun soluklu ilerleme üzerine kurulu yeni simülasyon projemiz aktif geliştirme aşamasında.
+              </p>
+              <div class="spine-targets" data-i18n="sim_targets">Android · Steam · App Store</div>
+            </div>
           </article>
 
-          <article class="stone-panel" data-spotlight>
-            <div class="stage-row early">
+          <!-- Spine 2 -->
+          <article class="stone-panel spine-panel" data-spine="sim2" data-accent-key="gold" data-spotlight role="button" tabindex="0" aria-expanded="false">
+            <div class="spine-collapsed">
+              <span class="spine-plus" aria-hidden="true">+</span>
+              <span class="spine-rail-title" data-i18n="sim2_title">Gizli Simülasyon Oyunu #2</span>
               <span class="sq muted" aria-hidden="true"></span>
-              <span data-i18n="sim2_stage">Erken Geliştirme</span>
             </div>
-            <h3 class="indev-title game-title-gold" data-i18n="sim2_title">Gizli Simülasyon Oyunu #2</h3>
-            <p class="indev-desc" data-i18n="sim2_desc">
-              Farklı bir dünya ve mekanik düzeni kuran ikinci simülasyon oyunumuz çekirdek tasarım ve prototip sürecinde.
-            </p>
+
+            <div class="spine-expanded">
+              <div class="stage-row early">
+                <span class="sq muted" aria-hidden="true"></span>
+                <span data-i18n="sim2_stage">Erken Geliştirme</span>
+              </div>
+              <h3 class="indev-title game-title-gold" data-i18n="sim2_title">Gizli Simülasyon Oyunu #2</h3>
+              <p class="indev-desc" data-i18n="sim2_desc">
+                Farklı bir dünya ve mekanik düzeni kuran ikinci simülasyon oyunumuz çekirdek tasarım ve prototip sürecinde.
+              </p>
+              <div class="spine-targets" data-i18n="sim_targets">Android · Steam · App Store</div>
+            </div>
           </article>
         </div>
 
@@ -231,22 +268,22 @@
         </div>
       </section>
 
-      <!-- Stüdyo Hakkında (Büyük İzometrik E Sol Panel + Sağda İçerik & Bilgiler) -->
-      <section id="studio" class="section reveal">
+      <!-- Stüdyo Hakkında (İnteraktif 3D Eğimli İzometrik E Sol Panel + Sağda İçerik) -->
+      <section id="studio" class="section edge-b reveal">
         <div class="studio-grid">
           <div id="studio-emblem" class="studio-monument" data-spotlight role="button" tabindex="0" aria-label="EBR İzometrik E Amblemi">
             <svg class="iso-emblem" viewBox="0 0 120 142" fill="none" aria-hidden="true">
-              <polygon points="60,10 96,30 78,40 60,30 42,40 24,30" fill="#F5F0E6" />
-              <polygon points="24,30 42,40 42,64 24,54" fill="#DDD5C7" />
-              <polygon points="42,40 60,30 60,48 42,58" fill="#B8B0A2" />
-              <polygon points="60,30 78,40 78,56 60,46" fill="#DDD5C7" />
-              <polygon points="78,40 96,30 96,46 78,56" fill="#B8B0A2" />
+              <polygon points="60,10 96,30 78,40 60,30 42,40 24,30" fill="var(--iso-top)" />
+              <polygon points="24,30 42,40 42,64 24,54" fill="var(--iso-left)" />
+              <polygon points="42,40 60,30 60,48 42,58" fill="var(--iso-right)" />
+              <polygon points="60,30 78,40 78,56 60,46" fill="var(--iso-left)" />
+              <polygon points="78,40 96,30 96,46 78,56" fill="var(--iso-right)" />
 
-              <polygon points="24,76 42,66 60,76 42,86" fill="#F5F0E6" />
-              <polygon points="42,86 60,76 60,96 42,106" fill="#B8B0A2" />
-              <polygon points="42,106 78,86 96,96 60,116" fill="#F5F0E6" />
-              <polygon points="24,76 42,86 42,106 60,116 60,132 24,112" fill="#DDD5C7" />
-              <polygon points="60,116 96,96 96,112 60,132" fill="#B8B0A2" />
+              <polygon points="24,76 42,66 60,76 42,86" fill="var(--iso-top)" />
+              <polygon points="42,86 60,76 60,96 42,106" fill="var(--iso-right)" />
+              <polygon points="42,106 78,86 96,96 60,116" fill="var(--iso-top)" />
+              <polygon points="24,76 42,86 42,106 60,116 60,132 24,112" fill="var(--iso-left)" />
+              <polygon points="60,116 96,96 96,112 60,132" fill="var(--iso-right)" />
 
               <g class="iso-cube">
                 <polygon points="60,48 78,58 60,68 42,58" fill="#F07845" />
@@ -303,20 +340,70 @@
           </div>
         </div>
       </section>
+
+      <!-- Sık Sorulan Sorular (SSS) -->
+      <section id="faq" class="section reveal">
+        <div class="section-head">
+          <h2 class="heading-accent" data-i18n="sec_faq">Sık Sorulan Sorular</h2>
+          <span class="section-meta" data-i18n="faq_sub">Kısa yanıtlar</span>
+        </div>
+
+        <div class="faq-list edge-t">
+          <details class="faq-item edge-b">
+            <summary>
+              <span data-i18n="faq1_q">Oyunlarınız ücretsiz mi?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p data-i18n="faq1_a">
+              Evet, şu an Google Play'de yayında olan tüm mobil oyunlarımız ücretsiz olarak indirilebilir ve oynanabilir.
+            </p>
+          </details>
+
+          <details class="faq-item edge-b">
+            <summary>
+              <span data-i18n="faq2_q">App Store ve Steam sürümleri ne zaman çıkacak?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p data-i18n="faq2_a">
+              Mevcut oyunların iOS uyarlamaları ve yeni simülasyon projelerimizin Steam sürümleri geliştirme takvimimizde yer alıyor; hazır oldukça buradan duyuracağız.
+            </p>
+          </details>
+
+          <details class="faq-item edge-b">
+            <summary>
+              <span data-i18n="faq3_q">Hata bildirimi veya öneri için nasıl ulaşabilirim?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p data-i18n="faq3_a">
+              Oyun adı ve cihaz bilginizle birlikte doğrudan ebrgamestudio@gmail.com adresine e-posta gönderebilirsiniz; tüm geri bildirimleri okuyoruz.
+            </p>
+          </details>
+
+          <details class="faq-item edge-b">
+            <summary>
+              <span data-i18n="faq4_q">Oyuncu verileri nasıl işleniyor?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p data-i18n="faq4_a">
+              Bu web sitesi çerez kullanmaz veya kişisel veri toplamaz. Oyunlarımızın ayrıntılı veri ve gizlilik politikalarına alt kısımdaki bağlantılardan ulaşabilirsiniz.
+            </p>
+          </details>
+        </div>
+      </section>
     </div>
   </main>
 
-  <!-- Alt Kısım: Doğrudan Mail, Kopyala, Gizlilik & Basın Kiti -->
+  <!-- Alt Kısım: Doğrudan Mail, Kopyala & Gizlilik -->
   <footer id="contact" class="site-footer edge-t">
     <div class="container">
       <div class="footer-grid">
         <div>
           <svg height="28" viewBox="0 0 132 56" fill="none" class="footer-logo" aria-hidden="true">
-            <path d="M4 4H34V11.5H11.5V18.2H30V25.7H11.5V32.5H34V40H4Z" fill="#ECE6DC" />
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M42 4H63C70 4 74 8 74 13.5C74 17.5 71.5 20 67.5 21.5C72 22.8 75 26 75 31C75 36.5 70.5 40 63.5 40H42V4ZM49.5 11V18.5H61.5C64.5 18.5 66 17 66 14.8C66 12.6 64.5 11 61.5 11H49.5ZM49.5 25.5V33H62.5C65.8 33 67.3 31.3 67.3 29.2C67.3 27.1 65.8 25.5 62.5 25.5H49.5Z" fill="#ECE6DC" />
-            <rect x="82" y="4" width="12" height="12" fill="#DF612D" />
-            <path d="M94 4H111.5C119.5 4 124.5 8.5 124.5 14.8C124.5 20.2 121 23.8 115.5 25.2L126 40H113L94 27.5V40H82V25.5H94V16H109C112.5 16 114.8 14.8 114.8 13.2C114.8 11.6 112.5 10.5 109 10.5H94V4Z" fill="#ECE6DC" />
-            <text x="65" y="52" text-anchor="middle" fill="#C9C1B5" font-family="'Archivo', sans-serif" font-size="8.2" font-weight="600" letter-spacing="4.6">GAME STUDIO</text>
+            <path d="M4 4H34V11.5H11.5V18.2H30V25.7H11.5V32.5H34V40H4Z" fill="var(--logo-ink)" />
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M42 4H63C70 4 74 8 74 13.5C74 17.5 71.5 20 67.5 21.5C72 22.8 75 26 75 31C75 36.5 70.5 40 63.5 40H42V4ZM49.5 11V18.5H61.5C64.5 18.5 66 17 66 14.8C66 12.6 64.5 11 61.5 11H49.5ZM49.5 25.5V33H62.5C65.8 33 67.3 31.3 67.3 29.2C67.3 27.1 65.8 25.5 62.5 25.5H49.5Z" fill="var(--logo-ink)" />
+            <rect x="82" y="4" width="12" height="12" fill="var(--accent)" />
+            <path d="M94 4H111.5C119.5 4 124.5 8.5 124.5 14.8C124.5 20.2 121 23.8 115.5 25.2L126 40H113L94 27.5V40H82V25.5H94V16H109C112.5 16 114.8 14.8 114.8 13.2C114.8 11.6 112.5 10.5 109 10.5H94V4Z" fill="var(--logo-ink)" />
+            <text x="65" y="52" text-anchor="middle" fill="var(--logo-sub)" font-family="'Archivo', sans-serif" font-size="8.2" font-weight="600" letter-spacing="4.6">GAME STUDIO</text>
           </svg>
 
           <div class="footer-email-row">
@@ -399,9 +486,16 @@
     </div>
   </div>
 
+  <!-- Yukarı Çık Butonu -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Sayfanın başına dön" hidden>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
   <!-- Easter Egg Toast -->
   <div id="studio-toast" class="studio-toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="main.js?v=6"></script>
+  <script src="main.js?v=7"></script>
 </body>
 </html>

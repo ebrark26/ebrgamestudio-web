@@ -1,6 +1,6 @@
 /* ==========================================================================
    EBR Game Studio — Ana Stil Dosyası
-   Renkleri ve fontları aşağıdaki :root değişkenlerinden kolayca değiştirebilirsin.
+   Koyu (varsayılan) ve Sıcak Kağıt Açık Tema (:root + [data-theme="light"])
    ========================================================================== */
 
 :root {
@@ -9,6 +9,8 @@
   --surface-hover: #22201C;
   --footer: #171512;
   --ink: #ECE6DC;
+  --logo-ink: #ECE6DC;
+  --logo-sub: #C9C1B5;
   --heading-accent: #F08A54;
   --muted: #9A9389;
   --ash: #666058;
@@ -18,9 +20,59 @@
   --accent-hover: #EE743E;
   --ember: #F2864B;
   --gold: #EBC074;
+  --btn-on-accent: #131210;
+  --btn-bg: #ECE6DC;
+  --btn-ink: #131210;
+  --header-bg: rgba(19, 18, 16, 0.94);
+  --soon-bg: #23201C;
+  --soon-ink: #B4ACA1;
+  --hero-fade: linear-gradient(
+    to top,
+    #131210 4%,
+    rgba(19, 18, 16, 0.74) 34%,
+    rgba(19, 18, 16, 0.16) 100%
+  );
+  --iso-top: #F5F0E6;
+  --iso-left: #DDD5C7;
+  --iso-right: #B8B0A2;
 
   --font-display: "Archivo", system-ui, -apple-system, sans-serif;
   --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* Sıcak Kağıt Açık Tema */
+html[data-theme="light"] {
+  --bg: #F5F0E6;
+  --surface: #ECE5D8;
+  --surface-hover: #E4DBC9;
+  --footer: #E9E1D2;
+  --ink: #1A1815;
+  --logo-ink: #1A1815;
+  --logo-sub: #5C554C;
+  --heading-accent: #C74E1E;
+  --muted: #5C554C;
+  --ash: #7D7469;
+  --edge: rgba(26, 24, 21, 0.10);
+  --edge-hover: rgba(26, 24, 21, 0.22);
+  --accent: #C94E1E;
+  --accent-hover: #B24014;
+  --ember: #C74E1E;
+  --gold: #9A6816;
+  --btn-on-accent: #FAF7F2;
+  --btn-bg: #1A1815;
+  --btn-ink: #F5F0E6;
+  --header-bg: rgba(245, 240, 230, 0.94);
+  --soon-bg: #E2DACB;
+  --soon-ink: #575047;
+  --hero-fade: linear-gradient(
+    to top,
+    #F5F0E6 10%,
+    rgba(245, 240, 230, 0.88) 38%,
+    rgba(19, 18, 16, 0.08) 100%
+  );
+  --iso-top: #3A342E;
+  --iso-left: #28241F;
+  --iso-right: #191613;
 }
 
 *,
@@ -42,6 +94,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 body.modal-open {
@@ -76,12 +129,12 @@ a {
   border-bottom: 1px solid var(--edge);
 }
 
-/* ---------- Header, Scrollspy & Mobil Çekmece Menü ---------- */
+/* ---------- Header, Tema Değiştirici, Scrollspy & Mobil Menü ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(19, 18, 16, 0.94);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
 }
 
@@ -137,7 +190,7 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 28px;
   font-size: 14px;
 }
 
@@ -167,15 +220,42 @@ a {
 .header-right-controls {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+}
+
+.icon-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.icon-toggle-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+html:not([data-theme="light"]) .icon-moon {
+  display: none;
+}
+
+html[data-theme="light"] .icon-sun {
+  display: none;
 }
 
 .mobile-menu-btn {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 5px;
   background: var(--surface);
   border: 1px solid var(--edge);
@@ -259,12 +339,7 @@ a {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    to top,
-    #131210 4%,
-    rgba(19, 18, 16, 0.74) 34%,
-    rgba(19, 18, 16, 0.16) 100%
-  );
+  background: var(--hero-fade);
 }
 
 .hero-bar {
@@ -311,8 +386,8 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: var(--ink);
-  color: #131210;
+  background-color: var(--btn-bg);
+  color: var(--btn-ink);
   border: none;
   border-radius: 5px;
   padding: 11px 22px;
@@ -321,11 +396,12 @@ a {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 180ms ease, transform 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
 .block-btn:hover {
   background-color: var(--accent);
+  color: var(--btn-on-accent);
   transform: translateY(-1px);
 }
 
@@ -339,7 +415,7 @@ a {
   align-items: center;
   gap: 8px;
   background-color: var(--accent);
-  color: #131210;
+  color: var(--btn-on-accent);
   border: 1px solid var(--accent);
   border-radius: 5px;
   padding: 10px 18px;
@@ -375,9 +451,9 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: #23201C;
-  border: 1px solid rgba(236, 230, 220, 0.12);
-  color: #B4ACA1;
+  background-color: var(--soon-bg);
+  border: 1px solid var(--edge-hover);
+  color: var(--soon-ink);
   border-radius: 5px;
   padding: 10px 15px;
   font-size: 13px;
@@ -389,13 +465,13 @@ a {
   font-size: 11px;
   color: var(--gold);
   padding-left: 6px;
-  border-left: 1px solid rgba(236, 230, 220, 0.14);
+  border-left: 1px solid var(--edge-hover);
 }
 
 .detail-trigger {
   background: none;
   border: none;
-  border-bottom: 1px solid rgba(236, 230, 220, 0.25);
+  border-bottom: 1px solid var(--edge-hover);
   color: var(--ink);
   font-family: inherit;
   font-size: 12px;
@@ -460,7 +536,7 @@ a {
   color: var(--muted);
 }
 
-/* ---------- Sculpted Stone Panels + Cursor Warm-Lamp Spotlight ---------- */
+/* ---------- Sculpted Stone Panels + Per-Game Micro-Theme ---------- */
 .stone-panel {
   position: relative;
   overflow: hidden;
@@ -469,6 +545,19 @@ a {
   border-radius: 8px;
   padding: 24px;
   transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+[data-accent-key="ember"] {
+  --game-accent: var(--ember);
+}
+
+[data-accent-key="gold"] {
+  --game-accent: var(--gold);
+}
+
+.game-accent-card,
+.spine-panel {
+  border-bottom: 3px solid var(--game-accent, var(--accent));
 }
 
 .stone-panel[data-spotlight]::after {
@@ -497,6 +586,7 @@ a {
 .stone-panel:hover {
   background-color: var(--surface-hover);
   border-color: var(--edge-hover);
+  border-bottom-color: var(--game-accent, var(--accent));
 }
 
 /* ---------- Games Showcase ---------- */
@@ -561,7 +651,7 @@ a {
   bottom: 12px;
   left: 12px;
   background: rgba(19, 18, 16, 0.88);
-  color: var(--ink);
+  color: #ECE6DC;
   padding: 4px 10px;
   border-radius: 4px;
   font-size: 12px;
@@ -602,11 +692,90 @@ a {
   margin-top: 18px;
 }
 
-/* ---------- In Development & Stüdyo Günlüğü ---------- */
-.indev-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+/* ---------- Yatay Split-Spine Akordeon (Geliştiriliyor) ---------- */
+.spine-showcase {
+  display: flex;
+  gap: 16px;
+  min-height: 270px;
+  align-items: stretch;
+}
+
+.spine-panel {
+  flex: 0 0 92px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: flex-grow 360ms cubic-bezier(0.22, 1, 0.36, 1), flex-basis 360ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, border-color 200ms ease;
+}
+
+.spine-panel.is-open {
+  flex: 1 1 0%;
+  cursor: default;
+  justify-content: flex-start;
+  padding: 30px 32px;
+}
+
+.spine-collapsed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 16px;
+}
+
+.spine-panel.is-open .spine-collapsed {
+  display: none;
+}
+
+.spine-expanded {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.spine-panel.is-open .spine-expanded {
+  display: flex;
+  animation: spineReveal 280ms ease;
+}
+
+@keyframes spineReveal {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.spine-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid var(--edge-hover);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--game-accent, var(--accent));
+  flex-shrink: 0;
+}
+
+.spine-rail-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.spine-targets {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--edge);
+  font-size: 12px;
+  color: var(--ash);
 }
 
 .stage-row {
@@ -635,16 +804,18 @@ a {
 }
 
 .indev-title {
-  font-size: 24px;
-  margin-bottom: 10px;
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  margin-bottom: 12px;
 }
 
 .indev-desc {
   margin: 0;
   color: var(--muted);
   font-size: 15px;
+  max-width: 580px;
 }
 
+/* ---------- Stüdyo Günlüğü (Devlog) ---------- */
 .devlog-block {
   margin-top: 44px;
 }
@@ -675,7 +846,7 @@ a {
   color: var(--muted);
 }
 
-/* ---------- Studio (Büyük İzometrik E Sol Panel + Sağ İçerik) ---------- */
+/* ---------- Studio (3D Eğimli İzometrik E Sol Panel + Sağ İçerik) ---------- */
 .studio-grid {
   display: grid;
   grid-template-columns: 5fr 7fr;
@@ -695,6 +866,7 @@ a {
   padding: 36px;
   min-height: 320px;
   cursor: pointer;
+  perspective: 700px;
   transition: background-color 200ms ease, border-color 200ms ease;
 }
 
@@ -727,6 +899,8 @@ a {
   position: relative;
   z-index: 1;
   overflow: visible;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .iso-emblem .iso-cube {
@@ -826,6 +1000,57 @@ a {
   color: var(--muted);
 }
 
+/* ---------- Sık Sorulan Sorular (SSS) ---------- */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:hover,
+.faq-item[open] summary {
+  color: var(--accent);
+}
+
+.faq-icon {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--muted);
+  transition: transform 200ms ease, color 180ms ease;
+  flex-shrink: 0;
+}
+
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+  color: var(--accent);
+}
+
+.faq-item p {
+  margin: 0 0 20px;
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background-color: var(--footer);
@@ -898,7 +1123,7 @@ a {
   color: var(--ash);
 }
 
-/* ---------- Oyun Detay Modalı ---------- */
+/* ---------- Oyun Detay Modalı (Dinamik Oyun Vurgusu) ---------- */
 .game-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -923,9 +1148,15 @@ a {
   overflow-y: auto;
   background-color: var(--surface);
   border: 1px solid var(--edge-hover);
+  border-top: 3px solid var(--modal-accent, var(--accent));
   border-radius: 10px;
   box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65);
   animation: modalIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.game-modal .play-btn {
+  background-color: var(--modal-accent, var(--accent));
+  border-color: var(--modal-accent, var(--accent));
 }
 
 @keyframes modalIn {
@@ -942,8 +1173,8 @@ a {
   height: 34px;
   border-radius: 5px;
   background: rgba(19, 18, 16, 0.88);
-  border: 1px solid var(--edge-hover);
-  color: var(--ink);
+  border: 1px solid rgba(236, 230, 220, 0.22);
+  color: #ECE6DC;
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
@@ -993,7 +1224,7 @@ a {
 .modal-thumb-btn.active,
 .modal-thumb-btn:hover {
   opacity: 1;
-  border-color: var(--accent);
+  border-color: var(--modal-accent, var(--accent));
 }
 
 .modal-thumb-btn img {
@@ -1088,11 +1319,40 @@ a {
   font-size: 15px;
 }
 
-/* ---------- Easter Egg Toast ---------- */
-.studio-toast {
+/* ---------- Yukarı Çık Butonu & Easter Egg Toast ---------- */
+.scroll-top-btn {
   position: fixed;
   right: 22px;
   bottom: 22px;
+  z-index: 45;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background-color: var(--surface);
+  border: 1px solid var(--edge-hover);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.scroll-top-btn[hidden] {
+  display: none;
+}
+
+.scroll-top-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.studio-toast {
+  position: fixed;
+  right: 22px;
+  bottom: 74px;
   z-index: 70;
   background-color: var(--surface);
   border: 1px solid var(--accent);
@@ -1136,7 +1396,8 @@ a {
   .brand-link.logo-snap .logo-square,
   .iso-emblem .iso-cube,
   .iso-emblem .iso-cube.cube-spin,
-  .game-modal {
+  .game-modal,
+  .spine-panel.is-open .spine-expanded {
     animation: none;
   }
 
@@ -1181,12 +1442,35 @@ a {
 
   .game-grid,
   .game-grid.reverse,
-  .indev-grid,
   .studio-grid,
   .facts-grid,
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .spine-showcase {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .spine-panel,
+  .spine-panel.is-open {
+    flex: none;
+    width: 100%;
+    padding: 20px;
+  }
+
+  .spine-collapsed {
+    flex-direction: row;
+    justify-content: flex-start;
+    height: auto;
+  }
+
+  .spine-rail-title {
+    writing-mode: horizontal-tb;
+    transform: none;
+    margin-right: auto;
   }
 
   .devlog-row {

@@ -2,21 +2,18 @@
 
 Bu doküman `ebrgamestudio.com` sitesinin görsel kimliğini ve tasarım kurallarını sabitler.
 
-## 1. Renk Paleti
-- **Ana Zemin (`--bg`):** `#131210`
-- **Kart / Panel Yüzeyi (`--surface`):** `#1B1916` (Hover: `#22201C`)
-- **Footer Zemini (`--footer`):** `#171512`
-- **Ana Yazı (`--ink`):** `#ECE6DC` / **Bölüm Başlığı (`--heading-accent`):** `#F08A54`
-- **Oyun Başlığı Renkleri:** `#F2864B` (`Viral Fenomen` / `Gizli Simülasyon #1`) · `#EBC074` (`Derle Topla` / `Gizli Simülasyon #2`)
-- **Marka Vurgu Rengi (`--accent`):** `#DF612D`
+## 1. Renk Paleti & Çift Tema
+- **Koyu Tema (varsayılan):** Zemin `#131210` · Kart `#1B1916` · Yazı `#ECE6DC` · Vurgu `#DF612D`
+- **Sıcak Kağıt Açık Tema (`[data-theme="light"]`):** Zemin `#F5F0E6` · Kart `#ECE5D8` · Yazı `#1A1815` · Vurgu `#C94E1E`
+- **Oyun Alt Vurguları & Modal:** `#F2864B` (`Viral Fenomen` / `Gizli Simülasyon #1`) · `#EBC074` (`Derle Topla` / `Gizli Simülasyon #2`)
 
 ## 2. Tipografi & Konum
 - **Başlıklar:** `Archivo` (`600`, `700`, `800`) · **Gövde:** `DM Sans` (`400`, `500`, `600`)
 - **Konum / Dil:** `Türkiye` / `Turkey` (TR + EN)
 
 ## 3. Dosyalar & Sayfalar
-- **`index.html` / `style.css` / `main.js`:** Ana vitrin, Oyun Detay Modalı, Stüdyo Günlüğü, mobil çekmece menü, scrollspy ve ince Easter egg.
-- **`404.html`:** Özel koyu tema 404 sayfası.
+- **`index.html` / `style.css` / `main.js`:** Ana vitrin, Çift Tema (Koyu / Sıcak Açık), Split-Spine Akordeon, Oyun Detay Modalı, Stüdyo Günlüğü, SSS Akordeonu, 3D İzometrik `E` eğimi, mobil çekmece menü, scrollspy ve Yukarı Çık butonu.
+- **`404.html`:** Tema uyumlu özel 404 sayfası.
 - **`app-ads.txt`:** AdMob & Google Play doğrulama dosyası.
 
 ## 4. Oyun Görselleri ve Hover Videosu Ekleme
